@@ -13,10 +13,19 @@ builder.Services.AddInfrastructure(
 
 // The engine: every [CrudPage] in Application becomes a full API. Overrides and handlers (NationalityService,
 // CityEvents, AuditHandler) are found automatically. Pages whose entity has TenantId are tenant-owned.
-builder.Services
+var engine = builder.Services
     .AddCrudEngine(o => o.AddPagesFrom(SampleApp.Application.DependencyInjection.Assembly).UseMultiTenancy<int>())
     .UseEntityFrameworkCore<AppDbContext>()
     .AddHttpApi(o => o.HostRole = "admin");   // permissions come from "permission" claims: crud:{page}:{action}
+
+// Optional tenant databases (appsettings "TenantDatabases"): e.g. tenant 42 on its own database,
+// everyone else on a shared one, global data on the host database.
+var tenantDatabases = builder.Configuration.GetSection("TenantDatabases");
+if (tenantDatabases.Exists())
+    engine.UseSampleTenantDatabases(
+        tenantDatabases["Host"] ?? throw new InvalidOperationException("TenantDatabases:Host is missing."),
+        tenantDatabases["Shared"] ?? throw new InvalidOperationException("TenantDatabases:Shared is missing."),
+        tenantDatabases.GetSection("Dedicated").GetChildren().ToDictionary(d => d.Key, d => d.Value!));
 
 // Authentication: the demo header sign-in exists only outside Production. Use real auth in a real app.
 var auth = builder.Services.AddAuthentication(DemoAuthenticationHandler.SchemeName);
@@ -29,7 +38,7 @@ var app = builder.Build();
 
 // Demo only: create the database on startup. Real apps use migrations.
 using (var scope = app.Services.CreateScope())
-    scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.EnsureCreated();
+    scope.ServiceProvider.GetRequiredService<AppDbContext>().EnsureDatabase();
 
 app.UseAuthentication();
 app.MapOpenApi();
