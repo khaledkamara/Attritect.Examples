@@ -1,8 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Application: [CrudPage] page models, hooks, validators, use cases.
-    References Domain + ArchitectureEngine.Abstractions ONLY (no EF Core, no ASP.NET Core).
+    Application: [CrudPage] page models, hooks, service subclasses, validators, use cases.
+    References Domain + framework-free engine packages only (Abstractions; add Core when
+    subclassing CrudService). Never EF Core or ASP.NET Core.
   -->
 
   <ItemGroup>
@@ -11,6 +12,7 @@
 
   <ItemGroup>
     <PackageReference Include="ArchitectureEngine.Abstractions" />
+    <PackageReference Include="ArchitectureEngine.Core" /> <!-- for the NationalityService override -->
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
   </ItemGroup>
 

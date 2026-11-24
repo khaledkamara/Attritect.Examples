@@ -39,13 +39,17 @@ public class LayerRulesTests
     }
 
     [Fact]
-    public void Application_uses_only_the_engine_Abstractions_package()
+    public void Application_uses_only_framework_free_engine_packages()
     {
+        // Abstractions (attributes, interfaces) and Core (overridable service base classes)
+        // contain no EF Core or ASP.NET Core; the engine's own tests guarantee that.
+        string[] allowed = [$"{Engine}.Abstractions", $"{Engine}.Core"];
+
         var engineRefs = References(Application)
             .Where(n => n.StartsWith(Engine + ".", StringComparison.Ordinal))
             .ToArray();
 
-        Assert.All(engineRefs, n => Assert.Equal($"{Engine}.Abstractions", n));
+        Assert.All(engineRefs, n => Assert.Contains(n, allowed));
     }
 
     [Fact]

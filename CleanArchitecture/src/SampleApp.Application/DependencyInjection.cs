@@ -5,10 +5,10 @@ namespace SampleApp.Application;
 /// <summary>Registers the Application layer.</summary>
 public static class DependencyInjection
 {
-    /// <summary>
-    /// Application services. From engine phase 1 on, this is also where the app's page models,
-    /// hooks and validators are handed to the engine.
-    /// </summary>
+    /// <summary>The assembly holding the page models and their overrides (scanned by the engine).</summary>
+    public static System.Reflection.Assembly Assembly => typeof(DependencyInjection).Assembly;
+
+    /// <summary>Application services that aren't engine pages (hooks, validators, hand-written use cases).</summary>
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
         ArgumentNullException.ThrowIfNull(services);

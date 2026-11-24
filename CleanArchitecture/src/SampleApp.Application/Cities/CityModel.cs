@@ -1,0 +1,31 @@
+using System.ComponentModel.DataAnnotations;
+using ArchitectureEngine.Abstractions;
+using SampleApp.Domain.Cities;
+
+namespace SampleApp.Application.Cities;
+
+/// <summary>
+/// The whole City page. The service is the engine default; the controller is customized in the Api
+/// layer (CityController overrides Delete only).
+/// </summary>
+[CrudPage("cities", Entity = typeof(City), Title = "Cities", ItemTitle = "City", Group = "Settings", DefaultSort = "Name")]
+public class CityModel
+{
+    [Key, Grid(Title = "Id", Sortable = true)]
+    public int Id { get; set; }
+
+    [Grid(Sortable = true), Search(Op.Contains), Field]
+    [Required, SafeText(100), Unique]
+    public string Name { get; set; } = string.Empty;
+
+    [Grid, Search(Op.Eq), Field]
+    [Required, SafeText(10)]
+    public string Code { get; set; } = string.Empty;
+
+    [Grid, Search(Op.Eq), Field(Label = "Capital")]
+    public bool IsCapital { get; set; }
+
+    [Grid(Sortable = true, Format = "N0"), Search(Op.Between), Field]
+    [Range(0, 100_000_000)]
+    public int? Population { get; set; }
+}

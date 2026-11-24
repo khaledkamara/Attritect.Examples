@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <PackageReference Include="ArchitectureEngine.AspNetCore" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
   </ItemGroup>
 
 </Project>

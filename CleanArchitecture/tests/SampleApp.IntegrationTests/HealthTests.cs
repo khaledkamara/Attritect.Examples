@@ -1,9 +1,8 @@
 using System.Net;
-using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace SampleApp.IntegrationTests;
 
-public class HealthTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
+public class HealthTests(SampleAppFactory factory) : IClassFixture<SampleAppFactory>
 {
     [Fact]
     public async Task Api_starts_and_reports_healthy()
