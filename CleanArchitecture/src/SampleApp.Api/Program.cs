@@ -23,7 +23,8 @@ var engine = builder.Services
         .UseLocalization<SharedResource>())   // titles, labels and messages translated (SharedResource.ar.resx)
     .UseEntityFrameworkCore<AppDbContext>()
     .AddHttpApi(o => o.HostRole = "admin")    // permissions come from "permission" claims: crud:{page}:{action}
-    .AddHttpAudit();                          // pro: every create/update/delete audited (who, when, what), in the same transaction
+    .AddHttpAudit()                           // pro: every create/update/delete audited (who, when, what), in the same transaction
+    .AddImportExport();                       // pro: Excel/CSV export of any page, import with a check-first report
 
 // Optional tenant databases (appsettings "TenantDatabases"): e.g. tenant 42 on its own database,
 // everyone else on a shared one, global data on the host database.
@@ -44,7 +45,11 @@ builder.Services.AddLocalization();
 
 // Pro: the generic admin UI at /admin, rendered from the page schemas (Interactive Server).
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
-builder.Services.AddCrudUi(o => o.ShowHistory = true);   // History on rows, Deleted items on pages
+builder.Services.AddCrudUi(o =>
+{
+    o.ShowHistory = true;        // History on rows, Deleted items on pages
+    o.ShowImportExport = true;   // Export (Excel, CSV), Print, Import on pages
+});
 builder.Services.AddScoped<DemoUserState>();                                   // demo only
 builder.Services.AddScoped<ICrudUiRequestHandler, DemoUserRequestHandler>();   // demo only
 
@@ -63,6 +68,7 @@ app.UseAntiforgery();
 
 app.MapOpenApi();
 app.MapCrudEngine();
+app.MapCrudImportExport();   // GET {page}/export/{format}, GET {page}/import/template/{format}, POST {page}/import/{format}?dryRun=true
 app.MapCrudAudit();   // GET {page}/{id}/history, GET {page}/history/recent?action=delete, POST {page}/{id}/history/{entryId}/restore
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapGet("/", () => Results.Redirect("/admin"));

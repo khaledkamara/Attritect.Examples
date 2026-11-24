@@ -88,4 +88,43 @@
   <data name="Choose the {0} first (f.{1}=...)." xml:space="preserve">
     <value>اختر {0} أولاً.</value>
   </data>
+  <data name="You may not {0} '{1}'." xml:space="preserve">
+    <value>لا تملك صلاحية {0} في '{1}'.</value>
+  </data>
+  <data name="'{0}' isn't a supported file format." xml:space="preserve">
+    <value>الصيغة '{0}' غير مدعومة.</value>
+  </data>
+  <data name="The file has {0} rows; the limit is {1}." xml:space="preserve">
+    <value>الملف يحتوي على {0} صفًا، والحد الأقصى {1}.</value>
+  </data>
+  <data name="None of the columns match this page's fields. Download the template to see them." xml:space="preserve">
+    <value>لا يطابق أي عمود حقول هذه الصفحة. نزّل القالب لمعرفتها.</value>
+  </data>
+  <data name="'{0}' is repeated (first in row {1})." xml:space="preserve">
+    <value>القيمة '{0}' مكررة (أول ظهور في الصف {1}).</value>
+  </data>
+  <data name="The row's values don't fit this page." xml:space="preserve">
+    <value>قيم الصف لا تناسب هذه الصفحة.</value>
+  </data>
+  <data name="'{0}' isn't a whole number." xml:space="preserve">
+    <value>'{0}' ليس عددًا صحيحًا.</value>
+  </data>
+  <data name="'{0}' isn't a number." xml:space="preserve">
+    <value>'{0}' ليس رقمًا.</value>
+  </data>
+  <data name="'{0}' isn't yes or no." xml:space="preserve">
+    <value>'{0}' ليست نعم أو لا.</value>
+  </data>
+  <data name="'{0}' isn't a date." xml:space="preserve">
+    <value>'{0}' ليس تاريخًا.</value>
+  </data>
+  <data name="'{0}' matches more than one {1}." xml:space="preserve">
+    <value>'{0}' يطابق أكثر من {1}.</value>
+  </data>
+  <data name="'{0}' wasn't found in {1}." xml:space="preserve">
+    <value>'{0}' غير موجود في {1}.</value>
+  </data>
+  <data name="The file isn't a valid Excel workbook (.xlsx)." xml:space="preserve">
+    <value>الملف ليس ملف إكسل صالحًا (.xlsx).</value>
+  </data>
 </root>
