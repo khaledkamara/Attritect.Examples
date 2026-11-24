@@ -11,6 +11,7 @@
     <PackageVersion Include="ArchitectureEngine.Core" Version="$(EngineVersion)" />
     <PackageVersion Include="ArchitectureEngine.EntityFrameworkCore" Version="$(EngineVersion)" />
     <PackageVersion Include="ArchitectureEngine.AspNetCore" Version="$(EngineVersion)" />
+    <PackageVersion Include="ArchitectureEngine.Pro.Ui.Blazor" Version="$(EngineVersion)" />
   </ItemGroup>
 
   <ItemGroup Label="Runtime">

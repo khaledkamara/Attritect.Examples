@@ -1,0 +1,36 @@
+@inherits LayoutComponentBase
+@inject DemoUserState Demo
+@inject NavigationManager Navigation
+
+<div class="app" dir="@(Demo.Language == "ar-SA" ? "rtl" : "ltr")">
+    <aside class="app-side">
+        <a class="app-brand" href="admin">SampleApp</a>
+
+        @* DEMO ONLY: choose who you are. A real app signs users in properly. *@
+        <label class="app-label">Sign in as
+            <select value="@Demo.Preset" @onchange="e => SwitchAsync(e.Value?.ToString(), Demo.Language)">
+                @foreach (var (key, preset) in DemoUserState.Presets)
+                {
+                    <option value="@key">@preset.Label</option>
+                }
+            </select>
+        </label>
+        <label class="app-label">Language
+            <select value="@Demo.Language" @onchange="e => SwitchAsync(Demo.Preset, e.Value?.ToString())">
+                <option value="en">English</option>
+                <option value="ar-SA">العربية</option>
+            </select>
+        </label>
+
+        <CrudNav />
+    </aside>
+    <main class="app-main">@Body</main>
+</div>
+
+@code {
+    protected override void OnInitialized() => Demo.LoadFrom(new Uri(Navigation.Uri));
+
+    // A new circuit picks up the choice from the URL (?as=...&lang=...).
+    private void SwitchAsync(string? preset, string? language) =>
+        Navigation.NavigateTo($"admin?as={Uri.EscapeDataString(preset ?? "t1")}&lang={Uri.EscapeDataString(language ?? "en")}", forceLoad: true);
+}

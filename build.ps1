@@ -4,17 +4,20 @@
 
 .DESCRIPTION
     Engine packages are restored from ../ArchitectureEngine/artifacts/packages (see nuget.config).
-    Use -WithEngine to rebuild and repack the engine first (requires the sibling engine repo).
+    Pro packages are restored from ../ArchitectureEngine.Pro/artifacts/packages.
+    Use -WithEngine to rebuild and repack the engine first (requires the sibling engine repo),
+    and -WithPro to rebuild and repack the pro packages (requires the sibling pro repo).
 
 .EXAMPLE
     ./build.ps1
 .EXAMPLE
-    ./build.ps1 -WithEngine
+    ./build.ps1 -WithEngine -WithPro
 #>
 [CmdletBinding()]
 param(
     [string] $Configuration = 'Release',
-    [switch] $WithEngine
+    [switch] $WithEngine,
+    [switch] $WithPro
 )
 
 $ErrorActionPreference = 'Stop'
@@ -33,6 +36,18 @@ if ($WithEngine) {
     if (-not (Test-Path $engineBuild)) { throw "Engine repo not found next to this repo: $engineBuild" }
     Write-Host "==> Engine: build + pack" -ForegroundColor Cyan
     & $engineBuild -Configuration $Configuration
+}
+
+if ($WithPro) {
+    $proBuild = Join-Path $root '../ArchitectureEngine.Pro/build.ps1'
+    if (-not (Test-Path $proBuild)) { throw "Pro repo not found next to this repo: $proBuild" }
+    Write-Host "==> Pro: build + pack" -ForegroundColor Cyan
+    & $proBuild -Configuration $Configuration
+}
+
+$proFeed = Join-Path $root '../ArchitectureEngine.Pro/artifacts/packages'
+if (-not (Test-Path $proFeed)) {
+    throw "Local pro feed not found at $proFeed. Run ../ArchitectureEngine.Pro/build.ps1 first, or use -WithPro."
 }
 
 $feed = Join-Path $root '../ArchitectureEngine/artifacts/packages'

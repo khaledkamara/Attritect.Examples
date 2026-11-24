@@ -1,5 +1,8 @@
+using ArchitectureEngine.Pro.Ui.Blazor;
 using Microsoft.AspNetCore.Authentication;
+using SampleApp.Api.Components;
 using SampleApp.Api.Security;
+using SampleApp.Application.Localization;
 using SampleApp.Application;
 using SampleApp.Infrastructure;
 using SampleApp.Infrastructure.Persistence;
@@ -14,7 +17,10 @@ builder.Services.AddInfrastructure(
 // The engine: every [CrudPage] in Application becomes a full API. Overrides and handlers (NationalityService,
 // CityEvents, AuditHandler) are found automatically. Pages whose entity has TenantId are tenant-owned.
 var engine = builder.Services
-    .AddCrudEngine(o => o.AddPagesFrom(SampleApp.Application.DependencyInjection.Assembly).UseMultiTenancy<int>())
+    .AddCrudEngine(o => o
+        .AddPagesFrom(SampleApp.Application.DependencyInjection.Assembly)
+        .UseMultiTenancy<int>()
+        .UseLocalization<SharedResource>())   // titles, labels and messages translated (SharedResource.ar.resx)
     .UseEntityFrameworkCore<AppDbContext>()
     .AddHttpApi(o => o.HostRole = "admin");   // permissions come from "permission" claims: crud:{page}:{action}
 
@@ -33,6 +39,13 @@ if (!builder.Environment.IsProduction())
     auth.AddScheme<AuthenticationSchemeOptions, DemoAuthenticationHandler>(DemoAuthenticationHandler.SchemeName, null);
 
 builder.Services.AddOpenApi();
+builder.Services.AddLocalization();
+
+// Pro: the generic admin UI at /admin, rendered from the page schemas (Interactive Server).
+builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+builder.Services.AddCrudUi();
+builder.Services.AddScoped<DemoUserState>();                                   // demo only
+builder.Services.AddScoped<ICrudUiRequestHandler, DemoUserRequestHandler>();   // demo only
 
 var app = builder.Build();
 
@@ -40,10 +53,21 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
     scope.ServiceProvider.GetRequiredService<AppDbContext>().EnsureDatabase();
 
+app.UseRequestLocalization(new RequestLocalizationOptions()
+    .SetDefaultCulture("en")
+    .AddSupportedCultures("en", "ar-SA")
+    .AddSupportedUICultures("en", "ar-SA"));
 app.UseAuthentication();
+app.UseAntiforgery();
+
 app.MapOpenApi();
 app.MapCrudEngine();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.MapGet("/", () => Results.Redirect("/admin"));
+app.MapStaticAssets();
+app.MapRazorComponents<App>()
+    .AddInteractiveServerRenderMode()
+    .AddAdditionalAssemblies(typeof(CrudAdminPage).Assembly);
 
 app.Run();
 

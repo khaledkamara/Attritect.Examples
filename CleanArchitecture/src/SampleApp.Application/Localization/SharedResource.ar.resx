@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Nationalities" xml:space="preserve">
+    <value>الجنسيات</value>
+  </data>
+  <data name="Nationality" xml:space="preserve">
+    <value>جنسية</value>
+  </data>
+  <data name="Cities" xml:space="preserve">
+    <value>المدن</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>مدينة</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>الرمز</value>
+  </data>
+  <data name="Capital" xml:space="preserve">
+    <value>عاصمة</value>
+  </data>
+  <data name="Population" xml:space="preserve">
+    <value>عدد السكان</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>المعرف</value>
+  </data>
+  <data name="Courses" xml:space="preserve">
+    <value>الدورات</value>
+  </data>
+  <data name="Course" xml:space="preserve">
+    <value>دورة</value>
+  </data>
+  <data name="Packages" xml:space="preserve">
+    <value>الباقات</value>
+  </data>
+  <data name="Package" xml:space="preserve">
+    <value>باقة</value>
+  </data>
+  <data name="Package courses" xml:space="preserve">
+    <value>دورات الباقة</value>
+  </data>
+  <data name="Package course" xml:space="preserve">
+    <value>دورة في باقة</value>
+  </data>
+  <data name="Seats" xml:space="preserve">
+    <value>المقاعد</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Duration (weeks)" xml:space="preserve">
+    <value>المدة (أسابيع)</value>
+  </data>
+  <data name="Weeks" xml:space="preserve">
+    <value>أسابيع</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="Catalog" xml:space="preserve">
+    <value>الكتالوج</value>
+  </data>
+  <data name="Package overview" xml:space="preserve">
+    <value>نظرة عامة على الباقات</value>
+  </data>
+  <data name="Tenant" xml:space="preserve">
+    <value>المستأجر</value>
+  </data>
+  <data name="{0} '{1}' is already used." xml:space="preserve">
+    <value>{0} '{1}' مستخدم من قبل.</value>
+  </data>
+  <data name="{0} '{1}' doesn't exist." xml:space="preserve">
+    <value>{0} '{1}' غير موجود.</value>
+  </data>
+  <data name="{0} is required." xml:space="preserve">
+    <value>{0} مطلوب.</value>
+  </data>
+  <data name="{0} can't be changed." xml:space="preserve">
+    <value>لا يمكن تغيير {0}.</value>
+  </data>
+  <data name="Choose the {0} first (f.{1}=...)." xml:space="preserve">
+    <value>اختر {0} أولاً.</value>
+  </data>
+</root>

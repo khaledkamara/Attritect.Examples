@@ -9,7 +9,7 @@ source lives in the separate `ArchitectureEngine` repo.
 
 | Example | Status | What it shows |
 |---|---|---|
-| **`CleanArchitecture/`** (main) | working (phase 3): Nationalities (shared + tenant rows), Cities (tenant, rules in `CityEvents`), Packages → Package courses (master-detail, Courses as a lookup, computed counts), Package overview (reads a SQL view: CQRS); optional tenant databases via `TenantDatabases` settings (dedicated + shared); audit handler for every page; one service override; demo sign-in | The reference example: Domain / Application / Infrastructure / Api, code-first EF Core, multi-tenancy, architecture tests |
+| **`CleanArchitecture/`** (main) | working (phase 4): Blazor admin UI at `/admin` (pro renderer) in English and Arabic (RTL, Hijri dates); Nationalities (shared + tenant rows), Cities (tenant, rules in `CityEvents`), Packages → Package courses (master-detail, Courses as a lookup, computed counts), Package overview (reads a SQL view: CQRS); optional tenant databases via `TenantDatabases` settings (dedicated + shared); audit handler for every page; one service override; demo sign-in | The reference example: Domain / Application / Infrastructure / Api, code-first EF Core, multi-tenancy, architecture tests |
 | `DatabaseFirst/` | working (phase 3): same Packages → Courses pages over entities **scaffolded** from `db/schema.sql` ([README](DatabaseFirst/README.md)) | Same four layers, starting from an existing database (`db/schema.sql` → scaffold) |
 | `Minimal/` | idea | A single-project quickstart: a working CRUD API in about 5 minutes, for docs and demos |
 
@@ -39,22 +39,28 @@ Sample pages: Nationality, City (lookups), Package → Program (master-detail, c
 
 ## Building
 
-Requires the .NET 10 SDK (pinned in `global.json`). Both repos must be siblings in the same folder.
+Requires the .NET 10 SDK (pinned in `global.json`). The engine repo (and, for the
+Blazor UI, the private `ArchitectureEngine.Pro` repo) must be siblings in the same folder.
 
 ```powershell
-./build.ps1 -WithEngine   # pack the engine, then restore, build and test every example
-./build.ps1               # examples only, using the packages already in the local feed
+./build.ps1 -WithEngine -WithPro   # pack the engine and pro packages, then restore, build and test every example
+./build.ps1                        # examples only, using the packages already in the local feeds
 ```
 
-`nuget.config` points at `../ArchitectureEngine/artifacts/packages` and routes `ArchitectureEngine.*`
-packages to that feed only. Everything else comes from nuget.org. When the engine is published to a
+`nuget.config` points at `../ArchitectureEngine/artifacts/packages` (routing `ArchitectureEngine.*`)
+and `../ArchitectureEngine.Pro/artifacts/packages` (routing `ArchitectureEngine.Pro.*`). Everything else comes from nuget.org. When the engine is published to a
 NuGet server, only that source line changes.
 
 Run the main example:
 
 ```powershell
-dotnet run --project CleanArchitecture/src/SampleApp.Api
+dotnet run --project CleanArchitecture/src/SampleApp.Api -- --urls http://localhost:5180
 ```
+
+Open `http://localhost:5180/admin`. The sidebar picks a demo user (tenant 1, tenant 2, viewer, admin)
+and a language (English / العربية); every page is rendered from its schema with no per-page markup.
+Translations are in `SampleApp.Application/Localization/SharedResource.ar.resx`.
+
 Every engine endpoint needs a signed-in user. Outside Production the example accepts **demo sign-in
 headers** (never use these in a real app):
 

@@ -1,0 +1,9 @@
+@* The engine's admin pages (/admin, /admin/{page}) come from the pro UI package. *@
+<Router AppAssembly="typeof(Program).Assembly" AdditionalAssemblies="new[] { typeof(CrudAdminPage).Assembly }">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="typeof(Layout.MainLayout)"><p>Not found.</p></LayoutView>
+    </NotFound>
+</Router>

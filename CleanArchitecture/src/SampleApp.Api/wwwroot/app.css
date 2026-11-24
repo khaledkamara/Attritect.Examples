@@ -1,0 +1,11 @@
+body { margin: 0; background: var(--ae-bg); }
+.app { display: grid; grid-template-columns: 15rem 1fr; min-height: 100vh; font-family: var(--ae-font); color: var(--ae-text); }
+.app-side { border-inline-end: 1px solid var(--ae-border); padding: 1rem; background: var(--ae-surface); }
+.app-brand { display: block; font-weight: 700; font-size: 1.1rem; color: var(--ae-text); text-decoration: none; margin-block-end: 1rem; }
+.app-label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; color: var(--ae-muted); margin-block-end: 0.75rem; }
+.app-main { min-width: 0; }
+
+@media (max-width: 720px) {
+    .app { grid-template-columns: 1fr; }
+    .app-side { border-inline-end: none; border-block-end: 1px solid var(--ae-border); }
+}
