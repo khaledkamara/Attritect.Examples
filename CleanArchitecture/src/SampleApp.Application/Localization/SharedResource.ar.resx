@@ -130,8 +130,8 @@
   <data name="{0} is still used in {1}; remove it there first." xml:space="preserve">
     <value>{0} مستخدم في {1}؛ احذفه من هناك أولاً.</value>
   </data>
-  <data name="{0} '{1}' belongs to a deleted {2}; restore it instead." xml:space="preserve">
-    <value>{0} '{1}' يخص {2} محذوفًا؛ استعده بدلًا من ذلك.</value>
+  <data name="{0} '{1}' is now used by another {2}; change or delete that one before restoring." xml:space="preserve">
+    <value>{0} '{1}' مستخدم الآن في {2} آخر؛ غيّره أو احذفه قبل الاستعادة.</value>
   </data>
   <data name="'{0}' deletes rows permanently; it has no deleted rows." xml:space="preserve">
     <value>'{0}' يحذف الصفوف نهائيًا؛ لا توجد صفوف محذوفة.</value>

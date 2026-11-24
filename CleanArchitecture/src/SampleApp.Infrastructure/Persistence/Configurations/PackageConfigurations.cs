@@ -9,7 +9,7 @@ internal sealed class CourseConfiguration : IEntityTypeConfiguration<Course>
     public void Configure(EntityTypeBuilder<Course> builder)
     {
         builder.Property(c => c.Name).HasMaxLength(100).IsRequired();
-        builder.HasIndex(c => new { c.TenantId, c.Name }).IsUnique();
+        builder.HasIndex(c => new { c.TenantId, c.Name }).IsUnique().HasFilter("IsDeleted = 0");   // soft delete: deleted courses free their name
     }
 }
 

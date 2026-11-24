@@ -17,6 +17,8 @@ public static class DatabaseSetup
             db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN IsDeleted INTEGER NOT NULL DEFAULT 0");
         if (!courseColumns.Contains("DeletedAt"))
             db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN DeletedAt TEXT NULL");
+        db.Database.ExecuteSqlRaw("DROP INDEX IF EXISTS IX_Courses_TenantId_Name");
+        db.Database.ExecuteSqlRaw("CREATE UNIQUE INDEX IX_Courses_TenantId_Name ON Courses (TenantId, Name) WHERE IsDeleted = 0");
 
         // Demo databases created before audit was added get its table here (real apps add a migration).
         db.Database.ExecuteSqlRaw("""

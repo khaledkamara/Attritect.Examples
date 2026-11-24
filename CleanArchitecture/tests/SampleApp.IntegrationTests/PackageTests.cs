@@ -104,9 +104,11 @@ public class PackageTests(SampleAppFactory factory) : IClassFixture<SampleAppFac
         var bin = await _client.GetFromJsonAsync<JsonElement>($"/api/crud/courses/deleted?f.name={tag}", Ct);
         Assert.Equal(1, bin.GetProperty("total").GetInt32());
 
-        using var again = await _client.PostAsJsonAsync("/api/crud/courses", new { name = $"Soft {tag}", durationWeeks = 3 }, Ct);
-        Assert.Equal(HttpStatusCode.BadRequest, again.StatusCode);                      // the deleted course keeps its name
+        var again = await NewId(_client, "courses", new { name = $"Soft {tag}", durationWeeks = 3 });   // the deleted course frees its name
+        using var duplicate = await _client.PostAsync(U($"/api/crud/courses/deleted/{course}/restore"), null, Ct);
+        Assert.Equal(HttpStatusCode.Conflict, duplicate.StatusCode);                    // restoring would duplicate the name
 
+        await _client.DeleteAsync(U($"/api/crud/courses/{again}"), Ct);
         using var restored = await _client.PostAsync(U($"/api/crud/courses/deleted/{course}/restore"), null, Ct);
         Assert.Equal(course, (await restored.Content.ReadFromJsonAsync<JsonElement>(Ct)).GetProperty("id").GetInt32());
     }
