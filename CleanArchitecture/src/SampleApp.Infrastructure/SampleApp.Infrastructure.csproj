@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <PackageReference Include="ArchitectureEngine.EntityFrameworkCore" />
+    <PackageReference Include="ArchitectureEngine.Pro.Audit" /> <!-- pro: the audit table mapping -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
   </ItemGroup>
 

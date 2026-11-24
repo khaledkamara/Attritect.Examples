@@ -10,6 +10,16 @@ public static class DatabaseSetup
     {
         ArgumentNullException.ThrowIfNull(db);
         db.Database.EnsureCreated(); // tables only: EnsureCreated skips views
+
+        // Demo databases created before audit was added get its table here (real apps add a migration).
+        db.Database.ExecuteSqlRaw("""
+            CREATE TABLE IF NOT EXISTS AuditEntries (
+                Id INTEGER NOT NULL CONSTRAINT PK_AuditEntries PRIMARY KEY AUTOINCREMENT,
+                Page TEXT NOT NULL, RowId TEXT NOT NULL, Action TEXT NOT NULL, TenantId TEXT NULL,
+                UserId TEXT NULL, UserName TEXT NULL, At TEXT NOT NULL, Before TEXT NULL, After TEXT NULL);
+            CREATE INDEX IF NOT EXISTS IX_AuditEntries_Page_RowId_Id ON AuditEntries (Page, RowId, Id);
+            CREATE INDEX IF NOT EXISTS IX_AuditEntries_Page_Action_Id ON AuditEntries (Page, Action, Id);
+            """);
         db.Database.ExecuteSqlRaw("""
             CREATE VIEW IF NOT EXISTS PackageOverview AS
             SELECT p.Id, p.TenantId, p.Name,

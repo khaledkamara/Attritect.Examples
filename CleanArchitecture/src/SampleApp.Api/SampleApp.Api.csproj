@@ -13,6 +13,7 @@
   <ItemGroup>
     <PackageReference Include="ArchitectureEngine.AspNetCore" />
     <PackageReference Include="ArchitectureEngine.Pro.Ui.Blazor" /> <!-- pro: the generic admin UI -->
+    <PackageReference Include="ArchitectureEngine.Pro.Audit.AspNetCore" /> <!-- pro: audit history + restore API -->
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
   </ItemGroup>
 
