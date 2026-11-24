@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using SampleApp.Application.Packages;   // CrudPages: names generated from the page models
 
 namespace SampleApp.IntegrationTests;
 
@@ -25,7 +26,7 @@ public class PackageTests(SampleAppFactory factory) : IClassFixture<SampleAppFac
     public async Task A_package_gets_courses_through_its_child_page()
     {
         var tag = Tag();
-        var course = await NewId(_client, "courses", new { name = $"Math {tag}", durationWeeks = 6 });
+        var course = await NewId(_client, CrudPages.Course.Id, new { name = $"Math {tag}", durationWeeks = 6 });
         var package = await NewId(_client, "packages", new { name = $"Starter {tag}" });
 
         var line = await Created(await _client.PostAsJsonAsync("/api/crud/package-courses", new { packageId = package, courseId = course, seats = 20 }, Ct));
@@ -50,9 +51,9 @@ public class PackageTests(SampleAppFactory factory) : IClassFixture<SampleAppFac
     public async Task Course_lookup_lists_the_tenants_courses()
     {
         var tag = Tag();
-        await NewId(_client, "courses", new { name = $"Physics {tag}", durationWeeks = 8 });
+        await NewId(_client, CrudPages.Course.Id, new { name = $"Physics {tag}", durationWeeks = 8 });
 
-        var options = await _client.GetFromJsonAsync<JsonElement>($"/api/crud/courses/lookup?q={tag}", Ct);
+        var options = await _client.GetFromJsonAsync<JsonElement>($"/api/crud/{CrudPages.Course.Id}/lookup?q={tag}", Ct);
 
         Assert.Equal($"Physics {tag}", options.EnumerateArray().Single().GetProperty("text").GetString());
     }
@@ -61,7 +62,7 @@ public class PackageTests(SampleAppFactory factory) : IClassFixture<SampleAppFac
     public async Task Another_tenants_course_cannot_be_added()
     {
         var other = factory.CreateUser("other", tenants: "2");
-        var foreignCourse = await NewId(other, "courses", new { name = $"Secret {Tag()}", durationWeeks = 2 });
+        var foreignCourse = await NewId(other, CrudPages.Course.Id, new { name = $"Secret {Tag()}", durationWeeks = 2 });
         var package = await NewId(_client, "packages", new { name = $"Mine {Tag()}" });
 
         using var response = await _client.PostAsJsonAsync("/api/crud/package-courses", new { packageId = package, courseId = foreignCourse, seats = 5 }, Ct);
@@ -73,7 +74,7 @@ public class PackageTests(SampleAppFactory factory) : IClassFixture<SampleAppFac
     public async Task Package_with_courses_cannot_be_deleted_and_duplicates_are_refused()
     {
         var tag = Tag();
-        var course = await NewId(_client, "courses", new { name = $"Art {tag}", durationWeeks = 4 });
+        var course = await NewId(_client, CrudPages.Course.Id, new { name = $"Art {tag}", durationWeeks = 4 });
         var package = await NewId(_client, "packages", new { name = $"Full {tag}" });
         await NewId(_client, "package-courses", new { packageId = package, courseId = course, seats = 10 });
 
@@ -88,7 +89,7 @@ public class PackageTests(SampleAppFactory factory) : IClassFixture<SampleAppFac
     public async Task Courses_are_soft_deleted_restored_with_the_same_id_and_kept_while_used()
     {
         var tag = Tag();
-        var course = await NewId(_client, "courses", new { name = $"Soft {tag}", durationWeeks = 3 });
+        var course = await NewId(_client, CrudPages.Course.Id, new { name = $"Soft {tag}", durationWeeks = 3 });
         var package = await NewId(_client, "packages", new { name = $"Holder {tag}" });
         var link = await NewId(_client, "package-courses", new { packageId = package, courseId = course, seats = 1 });
 
@@ -104,7 +105,7 @@ public class PackageTests(SampleAppFactory factory) : IClassFixture<SampleAppFac
         var bin = await _client.GetFromJsonAsync<JsonElement>($"/api/crud/courses/deleted?f.name={tag}", Ct);
         Assert.Equal(1, bin.GetProperty("total").GetInt32());
 
-        var again = await NewId(_client, "courses", new { name = $"Soft {tag}", durationWeeks = 3 });   // the deleted course frees its name
+        var again = await NewId(_client, CrudPages.Course.Id, new { name = $"Soft {tag}", durationWeeks = 3 });   // the deleted course frees its name
         using var duplicate = await _client.PostAsync(U($"/api/crud/courses/deleted/{course}/restore"), null, Ct);
         Assert.Equal(HttpStatusCode.Conflict, duplicate.StatusCode);                    // restoring would duplicate the name
 
