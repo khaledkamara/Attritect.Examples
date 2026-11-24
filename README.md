@@ -9,7 +9,7 @@ source lives in the separate `ArchitectureEngine` repo.
 
 | Example | Status | What it shows |
 |---|---|---|
-| **`CleanArchitecture/`** (main) | working (phase 1): Nationality + City pages, one service override, one controller override | The reference example: Domain / Application / Infrastructure / Api, code-first EF Core, multi-tenancy, architecture tests |
+| **`CleanArchitecture/`** (main) | working (phase 2): Nationality (shared + tenant rows) and City (tenant) pages, one service override, one controller override, demo sign-in | The reference example: Domain / Application / Infrastructure / Api, code-first EF Core, multi-tenancy, architecture tests |
 | `DatabaseFirst/` | planned, phase 3 | Same four layers, starting from an existing database (`db/schema.sql` → scaffold) |
 | `Minimal/` | idea | A single-project quickstart: a working CRUD API in about 5 minutes, for docs and demos |
 
@@ -55,7 +55,21 @@ Run the main example:
 ```powershell
 dotnet run --project CleanArchitecture/src/SampleApp.Api
 ```
-Then try:
+Every engine endpoint needs a signed-in user. Outside Production the example accepts **demo sign-in
+headers** (never use these in a real app):
+
+| Header | Example | Meaning |
+|---|---|---|
+| `X-Demo-User` | `alice` | signs in (no header = anonymous → 401) |
+| `X-Demo-Permissions` | `crud:*` or `crud:cities:view` | permission claims |
+| `X-Demo-Tenants` | `1` or `1,2` | tenant memberships |
+| `X-Tenant` | `2` | active tenant, when the user has several |
+| `X-Demo-Roles` | `admin` | `admin` is the host role (sees all tenants, edits shared data) |
+
+Nationalities are **shared + tenant rows** (admin maintains the shared list; tenants add their own).
+Cities belong to one tenant.
+
+Then try (with the headers above):
 - `GET /api/crud/pages`: the pages
 - `GET /api/crud/cities?f.population.from=1000&sort=name:desc`: search, sort, paging
 - `POST /api/crud/nationalities` with `{"name":"  Saudi   Arabia "}`: saved as "Saudi Arabia" by `NationalityService` (one overridden method)

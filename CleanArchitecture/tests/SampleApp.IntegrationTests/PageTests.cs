@@ -7,7 +7,7 @@ namespace SampleApp.IntegrationTests;
 /// <summary>The two example pages, end to end over HTTP, including the one-method overrides.</summary>
 public class PageTests(SampleAppFactory factory) : IClassFixture<SampleAppFactory>
 {
-    private readonly HttpClient _client = factory.CreateClient();
+    private readonly HttpClient _client = factory.CreateUser(); // tenant 1, all permissions
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     private async Task<JsonElement> Post(string page, object body)

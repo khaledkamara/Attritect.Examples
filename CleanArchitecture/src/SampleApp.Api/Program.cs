@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authentication;
+using SampleApp.Api.Security;
 using SampleApp.Application;
 using SampleApp.Infrastructure;
 using SampleApp.Infrastructure.Persistence;
@@ -10,11 +12,16 @@ builder.Services.AddInfrastructure(
     ?? throw new InvalidOperationException("Connection string 'Default' is missing."));
 
 // The engine: every [CrudPage] in Application becomes a full API. Overrides (NationalityService,
-// CityController) are found automatically.
+// CityController) are found automatically. Pages whose entity has TenantId are tenant-owned.
 builder.Services
-    .AddCrudEngine(o => o.AddPagesFrom(SampleApp.Application.DependencyInjection.Assembly))
+    .AddCrudEngine(o => o.AddPagesFrom(SampleApp.Application.DependencyInjection.Assembly).UseMultiTenancy<int>())
     .UseEntityFrameworkCore<AppDbContext>()
-    .AddHttpApi();
+    .AddHttpApi(o => o.HostRole = "admin");   // permissions come from "permission" claims: crud:{page}:{action}
+
+// Authentication: the demo header sign-in exists only outside Production. Use real auth in a real app.
+var auth = builder.Services.AddAuthentication(DemoAuthenticationHandler.SchemeName);
+if (!builder.Environment.IsProduction())
+    auth.AddScheme<AuthenticationSchemeOptions, DemoAuthenticationHandler>(DemoAuthenticationHandler.SchemeName, null);
 
 builder.Services.AddOpenApi();
 
@@ -24,6 +31,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
     scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.EnsureCreated();
 
+app.UseAuthentication();
 app.MapOpenApi();
 app.MapCrudEngine();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));

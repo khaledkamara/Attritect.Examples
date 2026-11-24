@@ -14,6 +14,22 @@ public sealed class SampleAppFactory : WebApplicationFactory<Program>
         builder.UseEnvironment("Testing");
     }
 
+    /// <summary>A client signed in through the demo headers. <paramref name="user"/> null = anonymous.</summary>
+    public HttpClient CreateUser(string? user = "user", string permissions = "crud:*", string? tenants = "1", string? roles = null, string? activeTenant = null)
+    {
+        var client = CreateClient();
+        if (user is not null)
+        {
+            client.DefaultRequestHeaders.Add("X-Demo-User", user);
+            client.DefaultRequestHeaders.Add("X-Demo-Permissions", permissions);
+            if (tenants is not null) client.DefaultRequestHeaders.Add("X-Demo-Tenants", tenants);
+            if (roles is not null) client.DefaultRequestHeaders.Add("X-Demo-Roles", roles);
+        }
+
+        if (activeTenant is not null) client.DefaultRequestHeaders.Add("X-Tenant", activeTenant);
+        return client;
+    }
+
     public override async ValueTask DisposeAsync()
     {
         await base.DisposeAsync();
