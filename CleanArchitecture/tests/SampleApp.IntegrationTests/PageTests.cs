@@ -129,7 +129,8 @@ public class PageTests(SampleAppFactory factory) : IClassFixture<SampleAppFactor
     public async Task Pages_and_schema_are_served()
     {
         var pages = await _client.GetFromJsonAsync<JsonElement>("/api/crud/pages", Ct);
-        Assert.Equal(["cities", "nationalities"], pages.EnumerateArray().Select(p => p.GetProperty("id").GetString()).Order());
+        Assert.Equal(["cities", "courses", "nationalities", "package-courses", "packages"],
+            pages.EnumerateArray().Select(p => p.GetProperty("id").GetString()).Order());
 
         var schema = await _client.GetFromJsonAsync<JsonElement>("/api/crud/cities/schema", Ct);
         Assert.Equal("City", schema.GetProperty("itemTitle").GetString());

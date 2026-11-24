@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Domain references NOTHING. The entity classes in Entities/ are scaffolded from the database
+    (see ../../scaffold.ps1); add behavior in partial classes next to them, never in the generated files.
+  -->
+
+</Project>

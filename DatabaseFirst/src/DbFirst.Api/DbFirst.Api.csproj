@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\DbFirst.Application\DbFirst.Application.csproj" />
+    <ProjectReference Include="..\DbFirst.Infrastructure\DbFirst.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ArchitectureEngine.AspNetCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The schema script, so the demo can create its database on first run. -->
+    <None Include="..\..\db\schema.sql" Link="schema.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

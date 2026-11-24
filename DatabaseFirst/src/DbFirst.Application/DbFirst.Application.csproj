@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\DbFirst.Domain\DbFirst.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ArchitectureEngine.Abstractions" />
+    <PackageReference Include="ArchitectureEngine.Core" /> <!-- for the computed-column mappers -->
+  </ItemGroup>
+
+</Project>

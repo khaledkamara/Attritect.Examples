@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DbFirst.Api/DbFirst.Api.csproj" />
+    <Project Path="src/DbFirst.Application/DbFirst.Application.csproj" />
+    <Project Path="src/DbFirst.Domain/DbFirst.Domain.csproj" />
+    <Project Path="src/DbFirst.Infrastructure/DbFirst.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DbFirst.IntegrationTests/DbFirst.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
