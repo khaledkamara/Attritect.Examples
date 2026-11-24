@@ -136,4 +136,10 @@
   <data name="'{0}' deletes rows permanently; it has no deleted rows." xml:space="preserve">
     <value>'{0}' يحذف الصفوف نهائيًا؛ لا توجد صفوف محذوفة.</value>
   </data>
+  <data name="Created by" xml:space="preserve">
+    <value>أنشأه</value>
+  </data>
+  <data name="Last changed" xml:space="preserve">
+    <value>آخر تعديل</value>
+  </data>
 </root>

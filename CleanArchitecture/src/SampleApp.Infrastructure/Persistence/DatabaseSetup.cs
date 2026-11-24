@@ -17,6 +17,17 @@ public static class DatabaseSetup
             db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN IsDeleted INTEGER NOT NULL DEFAULT 0");
         if (!courseColumns.Contains("DeletedAt"))
             db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN DeletedAt TEXT NULL");
+        // ... and the audit fields of IFullAudited.
+        if (!courseColumns.Contains("CreatedAt"))
+            db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN CreatedAt TEXT NOT NULL DEFAULT '0001-01-01 00:00:00'");
+        if (!courseColumns.Contains("CreatedBy"))
+            db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN CreatedBy TEXT NULL");
+        if (!courseColumns.Contains("ModifiedAt"))
+            db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN ModifiedAt TEXT NULL");
+        if (!courseColumns.Contains("ModifiedBy"))
+            db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN ModifiedBy TEXT NULL");
+        if (!courseColumns.Contains("DeletedBy"))
+            db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN DeletedBy TEXT NULL");
         db.Database.ExecuteSqlRaw("DROP INDEX IF EXISTS IX_Courses_TenantId_Name");
         db.Database.ExecuteSqlRaw("CREATE UNIQUE INDEX IX_Courses_TenantId_Name ON Courses (TenantId, Name) WHERE IsDeleted = 0");
 

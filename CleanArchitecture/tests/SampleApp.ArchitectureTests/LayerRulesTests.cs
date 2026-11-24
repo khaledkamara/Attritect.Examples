@@ -19,12 +19,12 @@ public class LayerRulesTests
     private static readonly Assembly Api = typeof(Program).Assembly;
 
     [Fact]
-    public void Domain_depends_only_on_the_base_library()
+    public void Domain_depends_only_on_the_base_library_and_the_engine_contracts()
     {
-        var offenders = References(Domain).Where(n => !IsBaseLibrary(n)).ToArray();
+        var offenders = References(Domain).Where(n => !IsBaseLibrary(n) && n != "ArchitectureEngine.Contracts").ToArray();
 
         Assert.True(offenders.Length == 0,
-            $"Domain must not reference anything but the .NET base library, but references: {string.Join(", ", offenders)}");
+            $"Domain may reference only the .NET base library and ArchitectureEngine.Contracts, but references: {string.Join(", ", offenders)}");
     }
 
     [Fact]

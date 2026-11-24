@@ -23,5 +23,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         ArgumentNullException.ThrowIfNull(modelBuilder);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
         modelBuilder.AddAuditTrail();   // pro: who changed what, in the same database as the rows
+        modelBuilder.ApplyCrudConventions(this);   // soft-delete filter, unique indexes ignore deleted rows (call last)
     }
 }

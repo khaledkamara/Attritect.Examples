@@ -9,7 +9,7 @@ source lives in the separate `ArchitectureEngine` repo.
 
 | Example | Status | What it shows |
 |---|---|---|
-| **`CleanArchitecture/`** (main) | working (phase 5c): Blazor admin UI at `/admin` (pro renderer) in English and Arabic (RTL, Hijri dates); audit with History / Deleted items / restore (pro); Excel/CSV export, print and import (pro); Courses use soft delete (just an `IsDeleted` column), Cities hard delete; Nationalities (shared + tenant rows), Cities (tenant, rules in `CityEvents`), Packages → Package courses (master-detail, Courses as a lookup, computed counts), Package overview (reads a SQL view: CQRS); optional tenant databases via `TenantDatabases` settings (dedicated + shared); audit handler for every page; one service override; demo sign-in | The reference example: Domain / Application / Infrastructure / Api, code-first EF Core, multi-tenancy, architecture tests |
+| **`CleanArchitecture/`** (main) | working (phase 5c): Blazor admin UI at `/admin` (pro renderer) in English and Arabic (RTL, Hijri dates); audit with History / Deleted items / restore (pro); Excel/CSV export, print and import (pro); Courses implement `IFullAudited` (soft delete + created/modified/deleted at and by, shown in the grid), Cities hard delete; Nationalities (shared + tenant rows), Cities (tenant, rules in `CityEvents`), Packages → Package courses (master-detail, Courses as a lookup, computed counts), Package overview (reads a SQL view: CQRS); optional tenant databases via `TenantDatabases` settings (dedicated + shared); audit handler for every page; one service override; demo sign-in | The reference example: Domain / Application / Infrastructure / Api, code-first EF Core, multi-tenancy, architecture tests |
 | `DatabaseFirst/` | working (phase 3): same Packages → Courses pages over entities **scaffolded** from `db/schema.sql` ([README](DatabaseFirst/README.md)) | Same four layers, starting from an existing database (`db/schema.sql` → scaffold) |
 | `Minimal/` | idea | A single-project quickstart: a working CRUD API in about 5 minutes, for docs and demos |
 
@@ -21,7 +21,7 @@ More examples are added as needed. Each one has its own `.slnx` and pins an engi
 CleanArchitecture/
   CleanArchitecture.slnx
   src/
-    SampleApp.Domain/          # entities only, references NOTHING (not even the engine)
+    SampleApp.Domain/          # entities only, references only ArchitectureEngine.Contracts (interfaces, no logic)
     SampleApp.Application/     # [CrudPage] page models, hooks, validators, use cases
                                #   → references Domain + ArchitectureEngine.Abstractions
                                #     (+ .Core for service overrides; never EF/ASP.NET)

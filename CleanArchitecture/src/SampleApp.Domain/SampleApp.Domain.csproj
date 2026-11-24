@@ -1,5 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Domain references NOTHING: no engine, no EF Core, no ASP.NET Core. -->
+  <!--
+    Domain references nothing but ArchitectureEngine.Contracts: a handful of interfaces (soft delete, audit
+    fields) with no logic and no dependencies. No engine, no EF Core, no ASP.NET Core.
+  -->
+
+  <ItemGroup>
+    <PackageReference Include="ArchitectureEngine.Contracts" />
+  </ItemGroup>
 
 </Project>

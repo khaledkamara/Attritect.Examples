@@ -10,6 +10,7 @@
     <PackageVersion Include="ArchitectureEngine.Abstractions" Version="$(EngineVersion)" />
     <PackageVersion Include="ArchitectureEngine.Core" Version="$(EngineVersion)" />
     <PackageVersion Include="ArchitectureEngine.EntityFrameworkCore" Version="$(EngineVersion)" />
+    <PackageVersion Include="ArchitectureEngine.Contracts" Version="$(EngineVersion)" />
     <PackageVersion Include="ArchitectureEngine.AspNetCore" Version="$(EngineVersion)" />
     <PackageVersion Include="ArchitectureEngine.Pro.Ui.Blazor" Version="$(EngineVersion)" />
     <PackageVersion Include="ArchitectureEngine.Pro.Audit" Version="$(EngineVersion)" />
