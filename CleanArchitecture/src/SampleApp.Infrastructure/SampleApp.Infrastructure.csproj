@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Infrastructure: DbContext, EF configurations, migrations, external services.
+    References Application + Domain + ArchitectureEngine.EntityFrameworkCore. No ASP.NET Core.
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\SampleApp.Application\SampleApp.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ArchitectureEngine.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+  </ItemGroup>
+
+</Project>

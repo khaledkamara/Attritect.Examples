@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Domain references NOTHING: no engine, no EF Core, no ASP.NET Core. -->
+
+</Project>

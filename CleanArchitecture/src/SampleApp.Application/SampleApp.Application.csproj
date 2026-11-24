@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Application: [CrudPage] page models, hooks, validators, use cases.
+    References Domain + ArchitectureEngine.Abstractions ONLY (no EF Core, no ASP.NET Core).
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\SampleApp.Domain\SampleApp.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ArchitectureEngine.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+
+</Project>

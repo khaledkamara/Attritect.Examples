@@ -1,0 +1,27 @@
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- The engine version every example builds against. -->
+    <EngineVersion>0.1.0-dev</EngineVersion>
+  </PropertyGroup>
+
+  <ItemGroup Label="Engine">
+    <PackageVersion Include="ArchitectureEngine.Abstractions" Version="$(EngineVersion)" />
+    <PackageVersion Include="ArchitectureEngine.Core" Version="$(EngineVersion)" />
+    <PackageVersion Include="ArchitectureEngine.EntityFrameworkCore" Version="$(EngineVersion)" />
+    <PackageVersion Include="ArchitectureEngine.AspNetCore" Version="$(EngineVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Runtime">
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup Label="Test">
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
+  </ItemGroup>
+
+</Project>

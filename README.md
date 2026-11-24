@@ -9,7 +9,7 @@ source lives in the separate `ArchitectureEngine` repo.
 
 | Example | Status | What it shows |
 |---|---|---|
-| **`CleanArchitecture/`** (main) | planned, phase 0 | The reference example: Domain / Application / Infrastructure / Api, code-first EF Core, multi-tenancy, architecture tests |
+| **`CleanArchitecture/`** (main) | skeleton ready (phase 0) | The reference example: Domain / Application / Infrastructure / Api, code-first EF Core, multi-tenancy, architecture tests |
 | `DatabaseFirst/` | planned, phase 3 | Same four layers, starting from an existing database (`db/schema.sql` → scaffold) |
 | `Minimal/` | idea | A single-project quickstart: a working CRUD API in about 5 minutes, for docs and demos |
 
@@ -24,9 +24,10 @@ CleanArchitecture/
     SampleApp.Domain/          # entities only, references NOTHING (not even the engine)
     SampleApp.Application/     # [CrudPage] page models, hooks, validators, use cases
                                #   → references Domain + ArchitectureEngine.Abstractions only
-    SampleApp.Infrastructure/  # DbContext, EF configurations, migrations, tenant resolver
+    SampleApp.Infrastructure/  # DbContext, EF configurations, migrations (no ASP.NET Core)
                                #   → + ArchitectureEngine.EntityFrameworkCore
-    SampleApp.Api/             # composition root: AddCrudEngine(), MapCrudEngine(), auth
+    SampleApp.Api/             # composition root: auth, HTTP tenant resolver,
+                               #   AddCrudEngine(), MapCrudEngine()
                                #   → + ArchitectureEngine.AspNetCore
   tests/
     SampleApp.ArchitectureTests/   # fails the build if a layer rule is broken
@@ -35,11 +36,22 @@ CleanArchitecture/
 
 Sample pages: Nationality, City (lookups), Package → Program (master-detail, computed `CanDelete`).
 
-## Getting the engine packages (development)
+## Building
 
-Until the engine is published to a NuGet server:
+Requires the .NET 10 SDK (pinned in `global.json`). Both repos must be siblings in the same folder.
 
-1. In the `ArchitectureEngine` repo, run `./build.ps1`. It packs the packages into `artifacts/packages`.
-2. The `nuget.config` here points at `../ArchitectureEngine/artifacts/packages` (both repos are
-   siblings under the same folder). To use another location, set the `ARCHENGINE_FEED` environment variable.
-3. Open any example's `.slnx` and build.
+```powershell
+./build.ps1 -WithEngine   # pack the engine, then restore, build and test every example
+./build.ps1               # examples only, using the packages already in the local feed
+```
+
+`nuget.config` points at `../ArchitectureEngine/artifacts/packages` and routes `ArchitectureEngine.*`
+packages to that feed only. Everything else comes from nuget.org. When the engine is published to a
+NuGet server, only that source line changes.
+
+Run the main example:
+
+```powershell
+dotnet run --project CleanArchitecture/src/SampleApp.Api
+```
+Then open `/health`. Engine-driven pages arrive in phase 1.

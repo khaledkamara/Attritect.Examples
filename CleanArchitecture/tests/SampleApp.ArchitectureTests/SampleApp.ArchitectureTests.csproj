@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SampleApp.Domain\SampleApp.Domain.csproj" />
+    <ProjectReference Include="..\..\src\SampleApp.Application\SampleApp.Application.csproj" />
+    <ProjectReference Include="..\..\src\SampleApp.Infrastructure\SampleApp.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\SampleApp.Api\SampleApp.Api.csproj" />
+  </ItemGroup>
+
+</Project>
