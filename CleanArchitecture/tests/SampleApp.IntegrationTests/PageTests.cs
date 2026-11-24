@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace SampleApp.IntegrationTests;
 
@@ -59,10 +60,10 @@ public class PageTests(SampleAppFactory factory) : IClassFixture<SampleAppFactor
         Assert.False(await _client.GetFromJsonAsync<bool>($"/api/crud/nationalities/unique/name?value={Uri.EscapeDataString(name)}", Ct));
     }
 
-    // ------------------------------------------------------------ cities (CityController overrides Delete only)
+    // ------------------------------------------------------------ cities (rules in CityEvents)
 
     [Fact]
-    public async Task CityController_override_blocks_deleting_a_capital()
+    public async Task CityEvents_block_deleting_a_capital()
     {
         var capital = await Post("cities", new { name = Unique("Capital"), code = "cap", isCapital = true });
 
@@ -72,7 +73,29 @@ public class PageTests(SampleAppFactory factory) : IClassFixture<SampleAppFactor
     }
 
     [Fact]
-    public async Task CityController_keeps_default_behavior_for_everything_else()
+    public async Task CityEvents_upper_case_codes_and_guard_capital_downgrades()
+    {
+        var capital = await Post("cities", new { name = Unique("Cap2"), code = "abc", isCapital = true });
+        Assert.Equal("ABC", capital.GetProperty("code").GetString());
+
+        using var downgrade = await _client.PutAsJsonAsync($"/api/crud/cities/{capital.GetProperty("id").GetInt32()}",
+            new { name = capital.GetProperty("name").GetString(), code = "abc", isCapital = false }, Ct);
+        Assert.Equal(HttpStatusCode.BadRequest, downgrade.StatusCode);
+    }
+
+    [Fact]
+    public async Task Audit_handler_records_writes_on_every_page()
+    {
+        var trail = factory.Services.GetRequiredService<SampleApp.Application.Auditing.AuditTrail>();
+        var city = await Post("cities", new { name = Unique("Audit"), code = "AUD" });
+        var nationality = await Post("nationalities", new { name = Unique("Audit") });
+
+        Assert.Contains(trail.Entries, e => e.Page == "cities" && e.Action == "created" && Equals(e.Id, city.GetProperty("id").GetInt32()));
+        Assert.Contains(trail.Entries, e => e.Page == "nationalities" && e.Action == "created" && Equals(e.Id, nationality.GetProperty("id").GetInt32()));
+    }
+
+    [Fact]
+    public async Task Cities_keep_default_behavior_for_everything_else()
     {
         var city = await Post("cities", new { name = Unique("Town"), code = "TWN", population = 1200 });
         var id = city.GetProperty("id").GetInt32();

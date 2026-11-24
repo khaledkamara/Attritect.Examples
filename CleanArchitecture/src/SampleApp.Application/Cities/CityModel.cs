@@ -5,8 +5,8 @@ using SampleApp.Domain.Cities;
 namespace SampleApp.Application.Cities;
 
 /// <summary>
-/// The whole City page. The service is the engine default; the controller is customized in the Api
-/// layer (CityController overrides Delete only).
+/// The whole City page. Service and controller are the engine defaults; nothing is customized in the Api
+/// layer. Its rules live in CityEvents (page events).
 /// </summary>
 [CrudPage("cities", Entity = typeof(City), Title = "Cities", ItemTitle = "City", Group = "Settings", DefaultSort = "Name")]
 public class CityModel

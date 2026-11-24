@@ -9,7 +9,7 @@ source lives in the separate `ArchitectureEngine` repo.
 
 | Example | Status | What it shows |
 |---|---|---|
-| **`CleanArchitecture/`** (main) | working (phase 2): Nationality (shared + tenant rows) and City (tenant) pages, one service override, one controller override, demo sign-in | The reference example: Domain / Application / Infrastructure / Api, code-first EF Core, multi-tenancy, architecture tests |
+| **`CleanArchitecture/`** (main) | working (phase 2b): Nationality (shared + tenant rows) and City (tenant) pages; page rules in `CityEvents`; an audit handler for every page; one service override (`NationalityService`); demo sign-in | The reference example: Domain / Application / Infrastructure / Api, code-first EF Core, multi-tenancy, architecture tests |
 | `DatabaseFirst/` | planned, phase 3 | Same four layers, starting from an existing database (`db/schema.sql` → scaffold) |
 | `Minimal/` | idea | A single-project quickstart: a working CRUD API in about 5 minutes, for docs and demos |
 
@@ -73,5 +73,5 @@ Then try (with the headers above):
 - `GET /api/crud/pages`: the pages
 - `GET /api/crud/cities?f.population.from=1000&sort=name:desc`: search, sort, paging
 - `POST /api/crud/nationalities` with `{"name":"  Saudi   Arabia "}`: saved as "Saudi Arabia" by `NationalityService` (one overridden method)
-- `DELETE /api/crud/cities/{id}` on a capital: 409 from `CityController` (one overridden action)
+- `DELETE /api/crud/cities/{id}` on a capital: 409 from `CityEvents.OnDeletingAsync` (a page event)
 - `/openapi/v1.json`: every page in the OpenAPI document

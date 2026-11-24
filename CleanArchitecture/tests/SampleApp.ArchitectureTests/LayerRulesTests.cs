@@ -38,12 +38,24 @@ public class LayerRulesTests
         Assert.DoesNotContain(Api.GetName().Name, refs);
     }
 
+    /// <summary>
+    /// The extension mode this app chose (design §7.0):
+    /// Strict = Application references only Abstractions (events + behaviors);
+    /// Pragmatic = Application may also reference Core to override single methods by inheritance.
+    /// This example is Pragmatic because NationalityService overrides one step; CityEvents and the
+    /// audit handler would also work in Strict mode.
+    /// </summary>
+    private enum ExtensionMode { Strict, Pragmatic }
+
+    private const ExtensionMode Mode = ExtensionMode.Pragmatic;
+
     [Fact]
-    public void Application_uses_only_framework_free_engine_packages()
+    public void Application_uses_only_the_engine_packages_its_mode_allows()
     {
-        // Abstractions (attributes, interfaces) and Core (overridable service base classes)
-        // contain no EF Core or ASP.NET Core; the engine's own tests guarantee that.
-        string[] allowed = [$"{Engine}.Abstractions", $"{Engine}.Core"];
+        // Both packages are framework-free (no EF Core, no ASP.NET Core); the engine's own tests guarantee that.
+        string[] allowed = Mode == ExtensionMode.Strict
+            ? [$"{Engine}.Abstractions"]
+            : [$"{Engine}.Abstractions", $"{Engine}.Core"];
 
         var engineRefs = References(Application)
             .Where(n => n.StartsWith(Engine + ".", StringComparison.Ordinal))

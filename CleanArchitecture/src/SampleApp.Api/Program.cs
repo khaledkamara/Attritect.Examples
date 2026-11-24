@@ -11,8 +11,8 @@ builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString("Default")
     ?? throw new InvalidOperationException("Connection string 'Default' is missing."));
 
-// The engine: every [CrudPage] in Application becomes a full API. Overrides (NationalityService,
-// CityController) are found automatically. Pages whose entity has TenantId are tenant-owned.
+// The engine: every [CrudPage] in Application becomes a full API. Overrides and handlers (NationalityService,
+// CityEvents, AuditHandler) are found automatically. Pages whose entity has TenantId are tenant-owned.
 builder.Services
     .AddCrudEngine(o => o.AddPagesFrom(SampleApp.Application.DependencyInjection.Assembly).UseMultiTenancy<int>())
     .UseEntityFrameworkCore<AppDbContext>()
