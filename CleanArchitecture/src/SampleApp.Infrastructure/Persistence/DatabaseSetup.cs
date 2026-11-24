@@ -11,6 +11,13 @@ public static class DatabaseSetup
         ArgumentNullException.ThrowIfNull(db);
         db.Database.EnsureCreated(); // tables only: EnsureCreated skips views
 
+        // Demo databases created before soft delete was added get the Courses columns (real apps add a migration).
+        var courseColumns = db.Database.SqlQueryRaw<string>("SELECT name AS Value FROM pragma_table_info('Courses')").ToList();
+        if (!courseColumns.Contains("IsDeleted"))
+            db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN IsDeleted INTEGER NOT NULL DEFAULT 0");
+        if (!courseColumns.Contains("DeletedAt"))
+            db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN DeletedAt TEXT NULL");
+
         // Demo databases created before audit was added get its table here (real apps add a migration).
         db.Database.ExecuteSqlRaw("""
             CREATE TABLE IF NOT EXISTS AuditEntries (

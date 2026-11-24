@@ -85,6 +85,33 @@ public class PackageTests(SampleAppFactory factory) : IClassFixture<SampleAppFac
     }
 
     [Fact]
+    public async Task Courses_are_soft_deleted_restored_with_the_same_id_and_kept_while_used()
+    {
+        var tag = Tag();
+        var course = await NewId(_client, "courses", new { name = $"Soft {tag}", durationWeeks = 3 });
+        var package = await NewId(_client, "packages", new { name = $"Holder {tag}" });
+        var link = await NewId(_client, "package-courses", new { packageId = package, courseId = course, seats = 1 });
+
+        using var blocked = await _client.DeleteAsync(U($"/api/crud/courses/{course}"), Ct);
+        Assert.Equal(HttpStatusCode.Conflict, blocked.StatusCode);                       // a package still uses it
+
+        await _client.DeleteAsync(U($"/api/crud/package-courses/{link}"), Ct);
+        using var deleted = await _client.DeleteAsync(U($"/api/crud/courses/{course}"), Ct);
+        Assert.Equal(HttpStatusCode.NoContent, deleted.StatusCode);
+
+        var schema = await _client.GetFromJsonAsync<JsonElement>("/api/crud/courses/schema", Ct);
+        Assert.True(schema.GetProperty("softDelete").GetBoolean());
+        var bin = await _client.GetFromJsonAsync<JsonElement>($"/api/crud/courses/deleted?f.name={tag}", Ct);
+        Assert.Equal(1, bin.GetProperty("total").GetInt32());
+
+        using var again = await _client.PostAsJsonAsync("/api/crud/courses", new { name = $"Soft {tag}", durationWeeks = 3 }, Ct);
+        Assert.Equal(HttpStatusCode.BadRequest, again.StatusCode);                      // the deleted course keeps its name
+
+        using var restored = await _client.PostAsync(U($"/api/crud/courses/deleted/{course}/restore"), null, Ct);
+        Assert.Equal(course, (await restored.Content.ReadFromJsonAsync<JsonElement>(Ct)).GetProperty("id").GetInt32());
+    }
+
+    [Fact]
     public async Task Package_schema_lists_its_child_page()
     {
         var schema = await _client.GetFromJsonAsync<JsonElement>("/api/crud/packages/schema", Ct);
