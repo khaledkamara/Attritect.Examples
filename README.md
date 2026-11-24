@@ -9,8 +9,8 @@ source lives in the separate `ArchitectureEngine` repo.
 
 | Example | Status | What it shows |
 |---|---|---|
-| **`CleanArchitecture/`** (main) | working (phase 2b): Nationality (shared + tenant rows) and City (tenant) pages; page rules in `CityEvents`; an audit handler for every page; one service override (`NationalityService`); demo sign-in | The reference example: Domain / Application / Infrastructure / Api, code-first EF Core, multi-tenancy, architecture tests |
-| `DatabaseFirst/` | planned, phase 3 | Same four layers, starting from an existing database (`db/schema.sql` → scaffold) |
+| **`CleanArchitecture/`** (main) | working (phase 3): Nationalities (shared + tenant rows), Cities (tenant, rules in `CityEvents`), Packages → Package courses (master-detail, Courses as a lookup, computed counts); audit handler for every page; one service override; demo sign-in | The reference example: Domain / Application / Infrastructure / Api, code-first EF Core, multi-tenancy, architecture tests |
+| `DatabaseFirst/` | working (phase 3): same Packages → Courses pages over entities **scaffolded** from `db/schema.sql` ([README](DatabaseFirst/README.md)) | Same four layers, starting from an existing database (`db/schema.sql` → scaffold) |
 | `Minimal/` | idea | A single-project quickstart: a working CRUD API in about 5 minutes, for docs and demos |
 
 More examples are added as needed. Each one has its own `.slnx` and pins an engine version.
