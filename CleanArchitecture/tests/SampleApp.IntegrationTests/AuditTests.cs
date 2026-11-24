@@ -55,8 +55,13 @@ public class AuditTests(SampleAppFactory factory) : IClassFixture<SampleAppFacto
         Assert.Equal(HttpStatusCode.OK, restored.StatusCode);
         var body = await restored.Content.ReadFromJsonAsync<JsonElement>(Ct);
         Assert.True(body.GetProperty("created").GetBoolean());
-        var again = await alice.GetFromJsonAsync<JsonElement>($"/api/crud/cities/{body.GetProperty("id").GetInt32()}", Ct);
+        Assert.True(body.GetProperty("keyReused").GetBoolean());
+        Assert.Equal(id, body.GetProperty("id").GetInt32());                               // back under its old id
+        var again = await alice.GetFromJsonAsync<JsonElement>($"/api/crud/cities/{id}", Ct);
         Assert.Equal(name, again.GetProperty("name").GetString());
+
+        var stillDeleted = await alice.GetFromJsonAsync<JsonElement[]>("/api/crud/cities/history/recent?action=delete", Ct);
+        Assert.DoesNotContain(stillDeleted!, e => e.GetProperty("rowId").GetString() == id.ToString(System.Globalization.CultureInfo.InvariantCulture));
     }
 
     [Fact]
