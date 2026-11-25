@@ -51,7 +51,7 @@ public class ImportExportTests(SampleAppFactory factory) : IClassFixture<SampleA
         using var check = await alice.PostAsync(U("/api/crud/cities/import/csv?dryRun=true"), Csv(file), Ct);
         var report = await check.Content.ReadFromJsonAsync<JsonElement>(Ct);
         Assert.Equal(HttpStatusCode.OK, check.StatusCode);
-        Assert.Equal((true, 0, 0), (report.GetProperty("dryRun").GetBoolean(), report.GetProperty("failed").GetInt32(), report.GetProperty("created").GetInt32()));
+        Assert.Equal((true, 0, 2), (report.GetProperty("dryRun").GetBoolean(), report.GetProperty("failed").GetInt32(), report.GetProperty("created").GetInt32()));   // would create 2
         Assert.Equal(0, (await alice.GetFromJsonAsync<JsonElement>($"/api/crud/cities?f.name={tag}", Ct)).GetProperty("total").GetInt32());
 
         using var import = await alice.PostAsync(U("/api/crud/cities/import/csv"), Csv(file), Ct);
@@ -77,5 +77,30 @@ public class ImportExportTests(SampleAppFactory factory) : IClassFixture<SampleA
         using var viewer = await factory.CreateUser("viewer", permissions: "crud:cities:view").PostAsync(U("/api/crud/cities/import/csv"), Csv("Name\r\nX\r\n"), Ct);
         Assert.Equal(HttpStatusCode.Unauthorized, anonymous.StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, viewer.StatusCode);
+    }
+
+    [Fact]
+    public async Task Import_updates_matching_rows_and_can_keep_the_valid_rows()
+    {
+        var alice = factory.CreateUser("alice", tenants: "1");
+        var tag = Tag();
+        using var created = await alice.PostAsJsonAsync("/api/crud/cities", new { name = $"Match {tag}", code = "OLD", population = 1 }, Ct);
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+
+        // Row 2 updates the existing city (code only: population isn't in the file), row 3 is new, row 4 has no name.
+        var file = $"Name,Code\r\nMatch {tag},NEW\r\nOther {tag},OTH\r\n,BAD\r\n";
+        using var import = await alice.PostAsync(U("/api/crud/cities/import/csv?mode=validRows&match=name"), Csv(file), Ct);
+        var report = await import.Content.ReadFromJsonAsync<JsonElement>(Ct);
+        Assert.Equal(HttpStatusCode.OK, import.StatusCode);
+        Assert.True(report.GetProperty("imported").GetBoolean());
+        Assert.Equal((1, 1, 1), (report.GetProperty("updated").GetInt32(), report.GetProperty("created").GetInt32(), report.GetProperty("failed").GetInt32()));
+
+        var cities = await alice.GetFromJsonAsync<JsonElement>($"/api/crud/cities?f.name={tag}", Ct);
+        var match = cities.GetProperty("items").EnumerateArray().Single(c => c.GetProperty("name").GetString() == $"Match {tag}");
+        Assert.Equal(("NEW", 1), (match.GetProperty("code").GetString(), match.GetProperty("population").GetInt32()));
+        Assert.Equal(2, cities.GetProperty("total").GetInt32());
+
+        using var badMode = await alice.PostAsync(U("/api/crud/cities/import/csv?mode=sometimes"), Csv(file), Ct);
+        Assert.Equal(HttpStatusCode.BadRequest, badMode.StatusCode);
     }
 }
