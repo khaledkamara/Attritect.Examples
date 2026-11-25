@@ -25,7 +25,8 @@ public class CityModel
     [Grid, Search(Op.Eq), Field(Label = "Capital")]
     public bool IsCapital { get; set; }
 
-    [Grid(Sortable = true, Format = "N0"), Search(Op.Between), Field]
+    // Restricted: needs crud:cities:population:view to see, :edit to change (wildcards like crud:* don't grant it).
+    [Grid(Sortable = true, Format = "N0"), Search(Op.Between), Field, Restricted("population")]
     [Range(0, 100_000_000)]
     public int? Population { get; set; }
 }

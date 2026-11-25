@@ -15,7 +15,9 @@ public sealed class SampleAppFactory : WebApplicationFactory<Program>
     }
 
     /// <summary>A client signed in through the demo headers. <paramref name="user"/> null = anonymous.</summary>
-    public HttpClient CreateUser(string? user = "user", string permissions = "crud:*", string? tenants = "1", string? roles = null, string? activeTenant = null)
+    public const string AllPermissions = "crud:*,crud:cities:population:view,crud:cities:population:edit";
+
+    public HttpClient CreateUser(string? user = "user", string permissions = AllPermissions, string? tenants = "1", string? roles = null, string? activeTenant = null)
     {
         var client = CreateClient();
         if (user is not null)

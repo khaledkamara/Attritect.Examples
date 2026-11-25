@@ -142,4 +142,13 @@
   <data name="Last changed" xml:space="preserve">
     <value>آخر تعديل</value>
   </data>
+  <data name="You can't filter on '{0}'." xml:space="preserve">
+    <value>لا يمكنك التصفية حسب '{0}'.</value>
+  </data>
+  <data name="You can't sort on '{0}'." xml:space="preserve">
+    <value>لا يمكنك الترتيب حسب '{0}'.</value>
+  </data>
+  <data name="This {0} would be outside the rows you may change." xml:space="preserve">
+    <value>هذا السجل ({0}) سيكون خارج الصفوف المسموح لك بتعديلها.</value>
+  </data>
 </root>

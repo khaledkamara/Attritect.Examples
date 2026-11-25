@@ -12,11 +12,14 @@ public sealed class DemoUserState
 
     public static readonly IReadOnlyDictionary<string, DemoUser> Presets = new Dictionary<string, DemoUser>
     {
-        ["t1"] = new("Tenant 1 user", "alice", "crud:*", "1", null),
+        // alice may see and change city population (a [Restricted] field); bob has only crud:*, so it's hidden for him.
+        ["t1"] = new("Tenant 1 user", "alice", "crud:*,crud:cities:population:view,crud:cities:population:edit", "1", null),
         ["t2"] = new("Tenant 2 user", "bob", "crud:*", "2", null),
         ["t42"] = new("Tenant 42 user", "dina", "crud:*", "42", null),
-        ["viewer"] = new("Tenant 1 viewer (read-only)", "victor", "crud:cities:view,crud:nationalities:view,crud:packages:view,crud:package-overview:view", "1", null),
+        ["viewer"] = new("Tenant 1 viewer (read-only)", "victor",
+            "crud:cities:view,crud:cities:population:view,crud:nationalities:view,crud:packages:view,crud:package-overview:view", "1", null),
         ["admin"] = new("Admin (host)", "root", "", null, "admin"),
+        ["guest"] = new("Not signed in", "", "", null, null),
     };
 
     public string Preset { get; private set; } = "t1";
@@ -45,11 +48,12 @@ public sealed class DemoUserRequestHandler(DemoUserState state) : ICrudUiRequest
     {
         ArgumentNullException.ThrowIfNull(request);
         var user = state.Current;
+        request.Headers.AcceptLanguage.ParseAdd(state.Language);
+        if (user.User.Length == 0) return Task.CompletedTask;   // "not signed in": no headers, the API answers 401
         request.Headers.Add("X-Demo-User", user.User);
         request.Headers.Add("X-Demo-Permissions", user.Permissions);
         if (user.Tenants is not null) request.Headers.Add("X-Demo-Tenants", user.Tenants);
         if (user.Roles is not null) request.Headers.Add("X-Demo-Roles", user.Roles);
-        request.Headers.AcceptLanguage.ParseAdd(state.Language);
         return Task.CompletedTask;
     }
 }
