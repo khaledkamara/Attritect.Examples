@@ -1,0 +1,33 @@
+name: CI
+
+# The examples consume the engine and pro packages from their local feeds, so CI checks out all three
+# repositories side by side. Set the repository variables ENGINE_REPOSITORY and PRO_REPOSITORY (owner/name) and,
+# because the pro repository is private, a secret PRO_REPOSITORY_TOKEN with read access to it.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ArchitectureEngine.Examples
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.ENGINE_REPOSITORY }}
+          path: ArchitectureEngine
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.PRO_REPOSITORY }}
+          token: ${{ secrets.PRO_REPOSITORY_TOKEN }}
+          path: ArchitectureEngine.Pro
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: ArchitectureEngine.Examples/global.json
+      - name: Engine and pro packages, then every example
+        shell: pwsh
+        run: ./ArchitectureEngine.Examples/build.ps1 -WithEngine -WithPro
