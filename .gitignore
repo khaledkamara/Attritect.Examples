@@ -6,8 +6,8 @@
 artifacts/
 publish/
 
-# Package restore
-packages/
+# Package restore (root only: a bare "packages/" also matches source folders named Packages on Windows)
+/packages/
 *.nupkg
 *.snupkg
 .nuget/
@@ -37,6 +37,7 @@ keys.txt
 DataUpload/
 uploads/
 *.sql
+!DatabaseFirst/db/schema.sql
 *.bak
 *.mdf
 *.ldf

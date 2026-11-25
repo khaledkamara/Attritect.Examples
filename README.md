@@ -11,7 +11,7 @@ source lives in the separate `ArchitectureEngine` repo.
 |---|---|---|
 | **`CleanArchitecture/`** (main) | working (phase 5c): Blazor admin UI at `/admin` (pro renderer) in English and Arabic (RTL, Hijri dates); audit with History / Deleted items / restore (pro); Excel/CSV export, print and import (pro); Courses implement `IFullAudited` (soft delete + created/modified/deleted at and by, shown in the grid), Cities hard delete; Nationalities (shared + tenant rows), Cities (tenant, rules in `CityEvents`), Packages → Package courses (master-detail, Courses as a lookup, computed counts), Package overview (reads a SQL view: CQRS); optional tenant databases via `TenantDatabases` settings (dedicated + shared); audit handler for every page; one service override; demo sign-in | The reference example: Domain / Application / Infrastructure / Api, code-first EF Core, multi-tenancy, architecture tests |
 | `DatabaseFirst/` | working (phase 3): same Packages → Courses pages over entities **scaffolded** from `db/schema.sql` ([README](DatabaseFirst/README.md)) | Same four layers, starting from an existing database (`db/schema.sql` → scaffold) |
-| `Minimal/` | idea | A single-project quickstart: a working CRUD API in about 5 minutes, for docs and demos |
+| `Minimal/` | working: one project, one `[CrudPage]` class over a SQLite table, demo sign-in ([README](Minimal/README.md)) | The quickstart: a working CRUD API in about 5 minutes, for docs and demos |
 
 More examples are added as needed. Each one has its own `.slnx` and pins an engine version.
 

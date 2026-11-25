@@ -58,6 +58,18 @@
   <data name="Duration (weeks)" xml:space="preserve">
     <value>المدة (أسابيع)</value>
   </data>
+  <data name="Level" xml:space="preserve">
+    <value>المستوى</value>
+  </data>
+  <data name="Beginner" xml:space="preserve">
+    <value>مبتدئ</value>
+  </data>
+  <data name="Intermediate" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>متقدم</value>
+  </data>
   <data name="Weeks" xml:space="preserve">
     <value>أسابيع</value>
   </data>

@@ -28,6 +28,8 @@ public static class DatabaseSetup
             db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN ModifiedBy TEXT NULL");
         if (!courseColumns.Contains("DeletedBy"))
             db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN DeletedBy TEXT NULL");
+        if (!courseColumns.Contains("Level"))
+            db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN Level INTEGER NOT NULL DEFAULT 1");
         db.Database.ExecuteSqlRaw("DROP INDEX IF EXISTS IX_Courses_TenantId_Name");
         db.Database.ExecuteSqlRaw("CREATE UNIQUE INDEX IX_Courses_TenantId_Name ON Courses (TenantId, Name) WHERE IsDeleted = 0");
 
