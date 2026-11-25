@@ -46,6 +46,10 @@ public class PackageModel
     [Field(Type = FieldType.TextArea), SafeText(1000)]
     public string? Description { get; set; }
 
+    /// <summary>A date field: in Arabic the form and the search use the Hijri date picker.</summary>
+    [Grid(Sortable = true), Search(Op.Between), Field(Label = "Starts on")]
+    public DateOnly? StartsOn { get; set; }
+
     [Grid(Title = "Courses"), Computed]
     public int CourseCount { get; set; }
 

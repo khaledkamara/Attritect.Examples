@@ -30,6 +30,9 @@ public static class DatabaseSetup
             db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN DeletedBy TEXT NULL");
         if (!courseColumns.Contains("Level"))
             db.Database.ExecuteSqlRaw("ALTER TABLE Courses ADD COLUMN Level INTEGER NOT NULL DEFAULT 1");
+        var packageColumns = db.Database.SqlQueryRaw<string>("SELECT name AS Value FROM pragma_table_info('Packages')").ToList();
+        if (!packageColumns.Contains("StartsOn"))
+            db.Database.ExecuteSqlRaw("ALTER TABLE Packages ADD COLUMN StartsOn TEXT NULL");
         db.Database.ExecuteSqlRaw("DROP INDEX IF EXISTS IX_Courses_TenantId_Name");
         db.Database.ExecuteSqlRaw("CREATE UNIQUE INDEX IX_Courses_TenantId_Name ON Courses (TenantId, Name) WHERE IsDeleted = 0");
 

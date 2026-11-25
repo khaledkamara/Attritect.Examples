@@ -52,6 +52,9 @@
   <data name="Seats" xml:space="preserve">
     <value>المقاعد</value>
   </data>
+  <data name="Starts on" xml:space="preserve">
+    <value>تاريخ البدء</value>
+  </data>
   <data name="Description" xml:space="preserve">
     <value>الوصف</value>
   </data>

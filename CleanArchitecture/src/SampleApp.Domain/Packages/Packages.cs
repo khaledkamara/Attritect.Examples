@@ -39,6 +39,7 @@ public class Package
     public int TenantId { get; set; }
     public string Name { get; set; } = string.Empty;
     public string? Description { get; set; }
+    public DateOnly? StartsOn { get; set; }
     public List<PackageCourse> Courses { get; set; } = [];
 }
 
