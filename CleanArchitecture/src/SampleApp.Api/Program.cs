@@ -50,6 +50,8 @@ builder.Services.AddCrudUi(o =>
     o.ShowHistory = true;        // History on rows, Deleted items on pages
     o.ShowImportExport = true;   // Export (Excel, CSV), Print, Import on pages
 });
+// The UI calls the API in memory, as the circuit's signed-in user (this app hosts both).
+builder.Services.AddCrudUiInProcess();
 builder.Services.AddScoped<DemoUserState>();                                   // demo only
 builder.Services.AddScoped<ICrudUiRequestHandler, DemoUserRequestHandler>();   // demo only
 
