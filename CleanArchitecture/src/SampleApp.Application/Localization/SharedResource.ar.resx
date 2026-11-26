@@ -166,4 +166,31 @@
   <data name="This {0} would be outside the rows you may change." xml:space="preserve">
     <value>هذا السجل ({0}) سيكون خارج الصفوف المسموح لك بتعديلها.</value>
   </data>
+  <data name="Security" xml:space="preserve">
+    <value>الأمان</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>الأدوار</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>الدور</value>
+  </data>
+  <data name="User roles" xml:space="preserve">
+    <value>أدوار المستخدمين</value>
+  </data>
+  <data name="User role" xml:space="preserve">
+    <value>دور مستخدم</value>
+  </data>
+  <data name="Role permissions" xml:space="preserve">
+    <value>صلاحيات الدور</value>
+  </data>
+  <data name="Permission" xml:space="preserve">
+    <value>الصلاحية</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>الصلاحيات</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>المستخدم</value>
+  </data>
 </root>

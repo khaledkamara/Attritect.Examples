@@ -1,3 +1,4 @@
+using ArchitectureEngine.Permissions;
 using ArchitectureEngine.Pro.Ui.Blazor;
 using Microsoft.AspNetCore.Authentication;
 using SampleApp.Api.Components;
@@ -19,10 +20,12 @@ builder.Services.AddInfrastructure(
 var engine = builder.Services
     .AddCrudEngine(o => o
         .AddPagesFrom(SampleApp.Application.DependencyInjection.Assembly)
+        .AddPermissionPages()                 // Roles, Role permissions, User roles (Security group)
         .UseMultiTenancy<int>()
         .UseLocalization<SharedResource>())   // titles, labels and messages translated (SharedResource.ar.resx)
     .UseEntityFrameworkCore<AppDbContext>()
-    .AddHttpApi(o => o.HostRole = "admin")    // permissions come from "permission" claims: crud:{page}:{action}
+    .AddHttpApi(o => o.HostRole = "admin")    // the host role may do everything
+    .UseDatabasePermissions<AppDbContext>()   // permissions: database roles + "permission" claims (crud:{page}:{action})
     .AddHttpAudit()                           // pro: every create/update/delete audited (who, when, what), in the same transaction
     .AddImportExport();                       // pro: Excel/CSV export of any page, import with a check-first report
 

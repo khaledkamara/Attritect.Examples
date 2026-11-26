@@ -57,8 +57,10 @@ Run the main example:
 dotnet run --project CleanArchitecture/src/SampleApp.Api -- --urls http://localhost:5180
 ```
 
-Open `http://localhost:5180/admin`. The sidebar picks a demo user (tenant 1, tenant 2, viewer, admin)
+Open `http://localhost:5180/admin`. The sidebar picks a demo user (tenant 1, tenant 2, viewer, clerk, admin)
 and a language (English / العربية); every page is rendered from its schema with no per-page markup.
+The **clerk** (carol) has no permission claims at all: her rights come from the "Clerk" role in the database
+(view cities, manage courses). Sign in as **admin** and open Security → Roles → Permissions to change them.
 Translations are in `SampleApp.Application/Localization/SharedResource.ar.resx`.
 
 Every engine endpoint needs a signed-in user. Outside Production the example accepts **demo sign-in

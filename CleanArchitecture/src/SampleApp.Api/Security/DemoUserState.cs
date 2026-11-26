@@ -18,6 +18,7 @@ public sealed class DemoUserState
         ["t42"] = new("Tenant 42 user", "dina", "crud:*", "42", null),
         ["viewer"] = new("Tenant 1 viewer (read-only)", "victor",
             "crud:cities:view,crud:cities:population:view,crud:nationalities:view,crud:packages:view,crud:package-overview:view", "1", null),
+        ["clerk"] = new("Tenant 1 clerk (database role)", "carol", "", "1", null),
         ["admin"] = new("Admin (host)", "root", "", null, "admin"),
         ["guest"] = new("Not signed in", "", "", null, null),
     };

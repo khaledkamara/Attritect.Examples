@@ -1,3 +1,4 @@
+using ArchitectureEngine.Permissions;
 using Microsoft.EntityFrameworkCore;
 
 namespace SampleApp.Infrastructure.Persistence;
@@ -45,6 +46,22 @@ public static class DatabaseSetup
             CREATE INDEX IF NOT EXISTS IX_AuditEntries_Page_RowId_Id ON AuditEntries (Page, RowId, Id);
             CREATE INDEX IF NOT EXISTS IX_AuditEntries_Page_Action_Id ON AuditEntries (Page, Action, Id);
             """);
+        // ... and the role tables (real apps add a migration).
+        db.Database.ExecuteSqlRaw("""
+            CREATE TABLE IF NOT EXISTS CrudRoles (
+                Id INTEGER NOT NULL CONSTRAINT PK_CrudRoles PRIMARY KEY AUTOINCREMENT, Name TEXT NOT NULL, Description TEXT NULL);
+            CREATE UNIQUE INDEX IF NOT EXISTS IX_CrudRoles_Name ON CrudRoles (Name);
+            CREATE TABLE IF NOT EXISTS CrudRolePermissions (
+                Id INTEGER NOT NULL CONSTRAINT PK_CrudRolePermissions PRIMARY KEY AUTOINCREMENT,
+                RoleId INTEGER NOT NULL REFERENCES CrudRoles (Id) ON DELETE RESTRICT, Permission TEXT NOT NULL);
+            CREATE UNIQUE INDEX IF NOT EXISTS IX_CrudRolePermissions_RoleId_Permission ON CrudRolePermissions (RoleId, Permission);
+            CREATE TABLE IF NOT EXISTS CrudUserRoles (
+                Id INTEGER NOT NULL CONSTRAINT PK_CrudUserRoles PRIMARY KEY AUTOINCREMENT, UserId TEXT NOT NULL,
+                RoleId INTEGER NOT NULL REFERENCES CrudRoles (Id) ON DELETE RESTRICT, Tenant TEXT NULL);
+            CREATE UNIQUE INDEX IF NOT EXISTS IX_CrudUserRoles_UserId_RoleId_Tenant ON CrudUserRoles (UserId, RoleId, Tenant);
+            """);
+        SeedRoles(db);
+
         db.Database.ExecuteSqlRaw("""
             CREATE VIEW IF NOT EXISTS PackageOverview AS
             SELECT p.Id, p.TenantId, p.Name,
@@ -54,6 +71,22 @@ public static class DatabaseSetup
             LEFT JOIN PackageCourses pc ON pc.PackageId = p.Id
             GROUP BY p.Id, p.TenantId, p.Name
             """);
+    }
+
+    /// <summary>Demo role: "Clerk" may view cities and manage courses; carol is a clerk in tenant 1 (no permission claims).</summary>
+    private static void SeedRoles(AppDbContext db)
+    {
+        if (db.Set<CrudRole>().Any()) return;
+        var clerk = new CrudRole
+        {
+            Name = "Clerk",
+            Description = "Views cities, manages courses",
+            Permissions = [new CrudRolePermission { Permission = "crud:cities:view" }, new CrudRolePermission { Permission = "crud:courses:*" }],
+        };
+        db.Set<CrudRole>().Add(clerk);
+        db.SaveChanges();
+        db.Set<CrudUserRole>().Add(new CrudUserRole { UserId = "carol", RoleId = clerk.Id, Tenant = "1" });
+        db.SaveChanges();
     }
 
     /// <summary>Opens a context on a connection string (used to prepare each tenant database).</summary>
