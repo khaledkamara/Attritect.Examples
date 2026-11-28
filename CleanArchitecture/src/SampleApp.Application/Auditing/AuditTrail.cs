@@ -1,5 +1,5 @@
 using System.Collections.Concurrent;
-using ArchitectureEngine.Abstractions;
+using Attritect.Abstractions;
 
 namespace SampleApp.Application.Auditing;
 

@@ -1,4 +1,4 @@
-using ArchitectureEngine.Abstractions;
+using Attritect.Abstractions;
 using SampleApp.Domain.Packages;
 
 namespace SampleApp.Application.Packages;

@@ -7,16 +7,16 @@
   </PropertyGroup>
 
   <ItemGroup Label="Engine">
-    <PackageVersion Include="ArchitectureEngine.Abstractions" Version="$(EngineVersion)" />
-    <PackageVersion Include="ArchitectureEngine.Core" Version="$(EngineVersion)" />
-    <PackageVersion Include="ArchitectureEngine.EntityFrameworkCore" Version="$(EngineVersion)" />
-    <PackageVersion Include="ArchitectureEngine.Contracts" Version="$(EngineVersion)" />
-    <PackageVersion Include="ArchitectureEngine.AspNetCore" Version="$(EngineVersion)" />
-    <PackageVersion Include="ArchitectureEngine.Permissions" Version="$(EngineVersion)" />
-    <PackageVersion Include="ArchitectureEngine.Pro.Ui.Blazor" Version="$(EngineVersion)" />
-    <PackageVersion Include="ArchitectureEngine.Pro.Audit" Version="$(EngineVersion)" />
-    <PackageVersion Include="ArchitectureEngine.Pro.Audit.AspNetCore" Version="$(EngineVersion)" />
-    <PackageVersion Include="ArchitectureEngine.Pro.ImportExport.AspNetCore" Version="$(EngineVersion)" />
+    <PackageVersion Include="Attritect.Abstractions" Version="$(EngineVersion)" />
+    <PackageVersion Include="Attritect.Core" Version="$(EngineVersion)" />
+    <PackageVersion Include="Attritect.EntityFrameworkCore" Version="$(EngineVersion)" />
+    <PackageVersion Include="Attritect.Contracts" Version="$(EngineVersion)" />
+    <PackageVersion Include="Attritect.AspNetCore" Version="$(EngineVersion)" />
+    <PackageVersion Include="Attritect.Permissions" Version="$(EngineVersion)" />
+    <PackageVersion Include="Attritect.Pro.Ui.Blazor" Version="$(EngineVersion)" />
+    <PackageVersion Include="Attritect.Pro.Audit" Version="$(EngineVersion)" />
+    <PackageVersion Include="Attritect.Pro.Audit.AspNetCore" Version="$(EngineVersion)" />
+    <PackageVersion Include="Attritect.Pro.ImportExport.AspNetCore" Version="$(EngineVersion)" />
   </ItemGroup>
 
   <ItemGroup Label="Runtime">

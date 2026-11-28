@@ -1,4 +1,4 @@
-using ArchitectureEngine.Pro.Ui.Blazor;
+using Attritect.Pro.Ui.Blazor;
 
 namespace SampleApp.Api.Security;
 

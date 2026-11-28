@@ -1,4 +1,4 @@
-using ArchitectureEngine.Core;
+using Attritect.Core;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SampleApp.Infrastructure.Persistence;

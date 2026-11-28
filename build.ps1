@@ -3,8 +3,8 @@
     Build and test every example solution against the engine packages in the local feed.
 
 .DESCRIPTION
-    Engine packages are restored from ../ArchitectureEngine/artifacts/packages (see nuget.config).
-    Pro packages are restored from ../ArchitectureEngine.Pro/artifacts/packages.
+    Engine packages are restored from ../Attritect/artifacts/packages (see nuget.config).
+    Pro packages are restored from ../Attritect.Pro/artifacts/packages.
     Use -WithEngine to rebuild and repack the engine first (requires the sibling engine repo),
     and -WithPro to rebuild and repack the pro packages (requires the sibling pro repo).
 
@@ -32,27 +32,27 @@ function Invoke-Step([string] $Title, [scriptblock] $Action) {
 }
 
 if ($WithEngine) {
-    $engineBuild = Join-Path $root '../ArchitectureEngine/build.ps1'
+    $engineBuild = Join-Path $root '../Attritect/build.ps1'
     if (-not (Test-Path $engineBuild)) { throw "Engine repo not found next to this repo: $engineBuild" }
     Write-Host "==> Engine: build + pack" -ForegroundColor Cyan
     & $engineBuild -Configuration $Configuration
 }
 
 if ($WithPro) {
-    $proBuild = Join-Path $root '../ArchitectureEngine.Pro/build.ps1'
+    $proBuild = Join-Path $root '../Attritect.Pro/build.ps1'
     if (-not (Test-Path $proBuild)) { throw "Pro repo not found next to this repo: $proBuild" }
     Write-Host "==> Pro: build + pack" -ForegroundColor Cyan
     & $proBuild -Configuration $Configuration
 }
 
-$proFeed = Join-Path $root '../ArchitectureEngine.Pro/artifacts/packages'
+$proFeed = Join-Path $root '../Attritect.Pro/artifacts/packages'
 if (-not (Test-Path $proFeed)) {
-    throw "Local pro feed not found at $proFeed. Run ../ArchitectureEngine.Pro/build.ps1 first, or use -WithPro."
+    throw "Local pro feed not found at $proFeed. Run ../Attritect.Pro/build.ps1 first, or use -WithPro."
 }
 
-$feed = Join-Path $root '../ArchitectureEngine/artifacts/packages'
+$feed = Join-Path $root '../Attritect/artifacts/packages'
 if (-not (Test-Path $feed)) {
-    throw "Local engine feed not found at $feed. Run ../ArchitectureEngine/build.ps1 first, or use -WithEngine."
+    throw "Local engine feed not found at $feed. Run ../Attritect/build.ps1 first, or use -WithEngine."
 }
 
 $solutions = Get-ChildItem $root -Recurse -Filter *.slnx |

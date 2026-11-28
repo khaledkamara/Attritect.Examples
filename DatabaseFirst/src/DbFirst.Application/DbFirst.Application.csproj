@@ -5,8 +5,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="ArchitectureEngine.Abstractions" />
-    <PackageReference Include="ArchitectureEngine.Core" /> <!-- for the computed-column mappers -->
+    <PackageReference Include="Attritect.Abstractions" />
+    <PackageReference Include="Attritect.Core" /> <!-- for the computed-column mappers -->
   </ItemGroup>
 
 </Project>

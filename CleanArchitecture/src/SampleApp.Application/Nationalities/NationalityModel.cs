@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using ArchitectureEngine.Abstractions;
+using Attritect.Abstractions;
 using SampleApp.Domain.Nationalities;
 
 namespace SampleApp.Application.Nationalities;

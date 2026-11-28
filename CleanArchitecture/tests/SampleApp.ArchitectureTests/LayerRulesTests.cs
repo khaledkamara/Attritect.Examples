@@ -9,7 +9,7 @@ namespace SampleApp.ArchitectureTests;
 /// </summary>
 public class LayerRulesTests
 {
-    private const string Engine = "ArchitectureEngine";
+    private const string Engine = "Attritect";
     private const string EfCore = "Microsoft.EntityFrameworkCore";
     private const string AspNetCore = "Microsoft.AspNetCore";
 
@@ -21,10 +21,10 @@ public class LayerRulesTests
     [Fact]
     public void Domain_depends_only_on_the_base_library_and_the_engine_contracts()
     {
-        var offenders = References(Domain).Where(n => !IsBaseLibrary(n) && n != "ArchitectureEngine.Contracts").ToArray();
+        var offenders = References(Domain).Where(n => !IsBaseLibrary(n) && n != "Attritect.Contracts").ToArray();
 
         Assert.True(offenders.Length == 0,
-            $"Domain may reference only the .NET base library and ArchitectureEngine.Contracts, but references: {string.Join(", ", offenders)}");
+            $"Domain may reference only the .NET base library and Attritect.Contracts, but references: {string.Join(", ", offenders)}");
     }
 
     [Fact]

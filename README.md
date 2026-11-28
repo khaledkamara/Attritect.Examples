@@ -1,9 +1,9 @@
-# ArchitectureEngine Examples
+# Attritect Examples
 
-Example applications built on **ArchitectureEngine**, the attribute-driven CRUD engine for .NET 10.
+Example applications built on **Attritect**, the attribute-driven CRUD engine for .NET 10.
 
 Every example consumes the engine **only as NuGet packages**, exactly as a real user would. The engine
-source lives in the separate `ArchitectureEngine` repo.
+source lives in the separate `Attritect` repo.
 
 ## Examples
 
@@ -21,15 +21,15 @@ More examples are added as needed. Each one has its own `.slnx` and pins an engi
 CleanArchitecture/
   CleanArchitecture.slnx
   src/
-    SampleApp.Domain/          # entities only, references only ArchitectureEngine.Contracts (interfaces, no logic)
+    SampleApp.Domain/          # entities only, references only Attritect.Contracts (interfaces, no logic)
     SampleApp.Application/     # [CrudPage] page models, hooks, validators, use cases
-                               #   → references Domain + ArchitectureEngine.Abstractions
+                               #   → references Domain + Attritect.Abstractions
                                #     (+ .Core for service overrides; never EF/ASP.NET)
     SampleApp.Infrastructure/  # DbContext, EF configurations, migrations (no ASP.NET Core)
-                               #   → + ArchitectureEngine.EntityFrameworkCore
+                               #   → + Attritect.EntityFrameworkCore
     SampleApp.Api/             # composition root: auth, HTTP tenant resolver,
                                #   AddCrudEngine(), MapCrudEngine()
-                               #   → + ArchitectureEngine.AspNetCore
+                               #   → + Attritect.AspNetCore
   tests/
     SampleApp.ArchitectureTests/   # fails the build if a layer rule is broken
     SampleApp.IntegrationTests/    # pages end to end, cross-tenant leak suite
@@ -40,15 +40,15 @@ Sample pages: Nationality, City (lookups), Package → Program (master-detail, c
 ## Building
 
 Requires the .NET 10 SDK (pinned in `global.json`). The engine repo (and, for the
-Blazor UI, the private `ArchitectureEngine.Pro` repo) must be siblings in the same folder.
+Blazor UI, the private `Attritect.Pro` repo) must be siblings in the same folder.
 
 ```powershell
 ./build.ps1 -WithEngine -WithPro   # pack the engine and pro packages, then restore, build and test every example
 ./build.ps1                        # examples only, using the packages already in the local feeds
 ```
 
-`nuget.config` points at `../ArchitectureEngine/artifacts/packages` (routing `ArchitectureEngine.*`)
-and `../ArchitectureEngine.Pro/artifacts/packages` (routing `ArchitectureEngine.Pro.*`). Everything else comes from nuget.org. When the engine is published to a
+`nuget.config` points at `../Attritect/artifacts/packages` (routing `Attritect.*`)
+and `../Attritect.Pro/artifacts/packages` (routing `Attritect.Pro.*`). Everything else comes from nuget.org. When the engine is published to a
 NuGet server, only that source line changes.
 
 Run the main example:

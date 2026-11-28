@@ -6,7 +6,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="ArchitectureEngine.AspNetCore" />
+    <PackageReference Include="Attritect.AspNetCore" />
   </ItemGroup>
 
   <ItemGroup>

@@ -11,10 +11,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="ArchitectureEngine.AspNetCore" />
-    <PackageReference Include="ArchitectureEngine.Pro.Ui.Blazor" /> <!-- pro: the generic admin UI -->
-    <PackageReference Include="ArchitectureEngine.Pro.Audit.AspNetCore" /> <!-- pro: audit history + restore API -->
-    <PackageReference Include="ArchitectureEngine.Pro.ImportExport.AspNetCore" /> <!-- pro: Excel/CSV export and import API -->
+    <PackageReference Include="Attritect.AspNetCore" />
+    <PackageReference Include="Attritect.Pro.Ui.Blazor" /> <!-- pro: the generic admin UI -->
+    <PackageReference Include="Attritect.Pro.Audit.AspNetCore" /> <!-- pro: audit history + restore API -->
+    <PackageReference Include="Attritect.Pro.ImportExport.AspNetCore" /> <!-- pro: Excel/CSV export and import API -->
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
   </ItemGroup>
 

@@ -1,5 +1,5 @@
 using System.Text.RegularExpressions;
-using ArchitectureEngine.Core.Services;
+using Attritect.Core.Services;
 using SampleApp.Domain.Nationalities;
 
 namespace SampleApp.Application.Nationalities;

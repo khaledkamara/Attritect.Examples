@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
-using ArchitectureEngine.Abstractions;
-using ArchitectureEngine.Core.Mapping;
+using Attritect.Abstractions;
+using Attritect.Core.Mapping;
 using SampleApp.Domain.Packages;
 
 namespace SampleApp.Application.Packages;

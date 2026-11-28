@@ -1,5 +1,5 @@
-using ArchitectureEngine.Permissions;
-using ArchitectureEngine.Pro.Ui.Blazor;
+using Attritect.Permissions;
+using Attritect.Pro.Ui.Blazor;
 using Microsoft.AspNetCore.Authentication;
 using SampleApp.Api.Components;
 using SampleApp.Api.Security;

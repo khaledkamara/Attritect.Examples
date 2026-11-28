@@ -1,10 +1,10 @@
-using ArchitectureEngine.Abstractions;
+using Attritect.Abstractions;
 
 namespace SampleApp.Application.Cities;
 
 /// <summary>
 /// The City page's business rules, as events: override only what's needed. Found automatically,
-/// needs only ArchitectureEngine.Abstractions (works in Strict mode). Replaces the earlier
+/// needs only Attritect.Abstractions (works in Strict mode). Replaces the earlier
 /// CityController override.
 /// </summary>
 public class CityEvents : CrudPageEvents<CityModel>

@@ -1,4 +1,4 @@
-using ArchitectureEngine.Permissions;
+using Attritect.Permissions;
 using Microsoft.EntityFrameworkCore;
 
 namespace SampleApp.Infrastructure.Persistence;

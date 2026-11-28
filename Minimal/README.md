@@ -49,5 +49,5 @@ public class TodoModel
 ```
 
 `[Grid]` puts a property in the list, `[Search]` makes it a filter, `[Field]` puts it in the form.
-Next steps: the [guides](../../ArchitectureEngine/docs/README.md) and the `CleanArchitecture` example
+Next steps: the [guides](../../Attritect/docs/README.md) and the `CleanArchitecture` example
 (layers, multi-tenancy, events, soft delete, row and field access).

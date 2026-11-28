@@ -1,4 +1,4 @@
-using ArchitectureEngine.Contracts;
+using Attritect.Contracts;
 
 namespace SampleApp.Domain.Packages;
 

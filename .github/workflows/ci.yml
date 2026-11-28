@@ -15,19 +15,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: ArchitectureEngine.Examples
+          path: Attritect.Examples
       - uses: actions/checkout@v4
         with:
           repository: ${{ vars.ENGINE_REPOSITORY }}
-          path: ArchitectureEngine
+          path: Attritect
       - uses: actions/checkout@v4
         with:
           repository: ${{ vars.PRO_REPOSITORY }}
           token: ${{ secrets.PRO_REPOSITORY_TOKEN }}
-          path: ArchitectureEngine.Pro
+          path: Attritect.Pro
       - uses: actions/setup-dotnet@v4
         with:
-          global-json-file: ArchitectureEngine.Examples/global.json
+          global-json-file: Attritect.Examples/global.json
       - name: Engine and pro packages, then every example
         shell: pwsh
-        run: ./ArchitectureEngine.Examples/build.ps1 -WithEngine -WithPro
+        run: ./Attritect.Examples/build.ps1 -WithEngine -WithPro

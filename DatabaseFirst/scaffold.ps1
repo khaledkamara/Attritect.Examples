@@ -24,7 +24,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Creating the database failed.' }
 
 dotnet tool restore | Out-Null
 dotnet restore src/DbFirst.Infrastructure | Out-Null
-if ($LASTEXITCODE -ne 0) { throw 'Restore failed (is the engine packed? run ../../ArchitectureEngine/build.ps1).' }
+if ($LASTEXITCODE -ne 0) { throw 'Restore failed (is the engine packed? run ../../Attritect/build.ps1).' }
 dotnet ef dbcontext scaffold "Data Source=$database" Microsoft.EntityFrameworkCore.Sqlite `
     --project src/DbFirst.Infrastructure `
     --startup-project src/DbFirst.Infrastructure `
