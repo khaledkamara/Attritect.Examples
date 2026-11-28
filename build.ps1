@@ -45,9 +45,11 @@ if ($WithPro) {
     & $proBuild -Configuration $Configuration
 }
 
+# Without the Pro packages (not public yet), the examples that use them are skipped.
 $proFeed = Join-Path $root '../Attritect.Pro/artifacts/packages'
-if (-not (Test-Path $proFeed)) {
-    throw "Local pro feed not found at $proFeed. Run ../Attritect.Pro/build.ps1 first, or use -WithPro."
+$hasPro = Test-Path $proFeed
+if (-not $hasPro) {
+    Write-Warning "No Pro packages at ${proFeed}, so examples that use Attritect Pro are skipped."
 }
 
 $feed = Join-Path $root '../Attritect/artifacts/packages'
@@ -60,10 +62,17 @@ $solutions = Get-ChildItem $root -Recurse -Filter *.slnx |
 
 foreach ($sln in $solutions) {
     $name = $sln.BaseName
+    $usesPro = Get-ChildItem $sln.DirectoryName -Recurse -Filter *.csproj |
+        Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' } |
+        Where-Object { (Get-Content $_.FullName -Raw) -match 'Attritect\.Pro\.' }
+    if ($usesPro -and -not $hasPro) {
+        Write-Host "==> $name : skipped (needs Attritect Pro)" -ForegroundColor Yellow
+        continue
+    }
     # --force-evaluate: always re-resolve, so a freshly packed engine build is picked up.
     Invoke-Step "$name : restore" { dotnet restore $sln.FullName --force-evaluate }
     Invoke-Step "$name : build"   { dotnet build $sln.FullName -c $Configuration --no-restore }
     Invoke-Step "$name : test"    { dotnet test --solution $sln.FullName -c $Configuration --no-build }
 }
 
-Write-Host "==> All examples built and tested." -ForegroundColor Green
+Write-Host "==> Examples built and tested." -ForegroundColor Green
