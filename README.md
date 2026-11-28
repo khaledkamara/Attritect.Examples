@@ -83,3 +83,7 @@ Then try (with the headers above):
 - `POST /api/crud/nationalities` with `{"name":"  Saudi   Arabia "}`: saved as "Saudi Arabia" by `NationalityService` (one overridden method)
 - `DELETE /api/crud/cities/{id}` on a capital: 409 from `CityEvents.OnDeletingAsync` (a page event)
 - `/openapi/v1.json`: every page in the OpenAPI document
+
+## License
+
+[MIT](LICENSE).
