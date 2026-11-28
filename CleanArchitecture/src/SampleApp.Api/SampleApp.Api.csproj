@@ -12,9 +12,7 @@
 
   <ItemGroup>
     <PackageReference Include="Attritect.AspNetCore" />
-    <PackageReference Include="Attritect.Pro.Ui.Blazor" /> <!-- pro: the generic admin UI -->
-    <PackageReference Include="Attritect.Pro.Audit.AspNetCore" /> <!-- pro: audit history + restore API -->
-    <PackageReference Include="Attritect.Pro.ImportExport.AspNetCore" /> <!-- pro: Excel/CSV export and import API -->
+    <PackageReference Include="Attritect.Pro.All" /> <!-- pro: admin UI, audit + history API, Excel/CSV import/export API, tenant DB tools -->
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
   </ItemGroup>
 

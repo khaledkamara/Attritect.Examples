@@ -1,6 +1,6 @@
 # Attritect Examples
 
-Example applications built on **Attritect**, the attribute-driven CRUD engine for .NET 10.
+Example applications built on **Attritect**, the architecture engine for attribute-driven .NET apps (.NET 10).
 
 Every example consumes the engine **only as NuGet packages**, exactly as a real user would. The engine
 source lives in the separate `Attritect` repo.
