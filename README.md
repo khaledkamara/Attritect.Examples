@@ -86,6 +86,11 @@ Try:
 - `DELETE /api/crud/cities/{id}` on a capital: 409 from the page event
 - `/openapi/v1.json`: every page in the OpenAPI document
 
+## AI-ready
+
+This repository includes the Attritect AI kit: `AGENTS.md` (rules for every AI tool) and skills in `.claude/skills/`.
+Ask your assistant to "add a CRUD page for …" and it follows them.
+
 ## Building
 
 Requires the .NET 10 SDK (pinned in `global.json`).
