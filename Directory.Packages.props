@@ -2,22 +2,24 @@
 
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <!-- The engine version every example builds against. -->
-    <EngineVersion>0.1.0-dev</EngineVersion>
+    <!-- The free engine packages, from nuget.org. build.ps1 -WithEngine swaps in a local engine build (0.1.0-dev). -->
+    <AttritectVersion Condition="'$(AttritectVersion)' == ''">0.1.0-preview.1</AttritectVersion>
+    <!-- Attritect Pro isn't published yet: local packages from ../Attritect.Pro (build.ps1 -WithPro). -->
+    <AttritectProVersion Condition="'$(AttritectProVersion)' == ''">0.1.0-dev</AttritectProVersion>
   </PropertyGroup>
 
-  <ItemGroup Label="Engine">
-    <PackageVersion Include="Attritect.Abstractions" Version="$(EngineVersion)" />
-    <PackageVersion Include="Attritect.Core" Version="$(EngineVersion)" />
-    <PackageVersion Include="Attritect.EntityFrameworkCore" Version="$(EngineVersion)" />
-    <PackageVersion Include="Attritect.Contracts" Version="$(EngineVersion)" />
-    <PackageVersion Include="Attritect.AspNetCore" Version="$(EngineVersion)" />
-    <PackageVersion Include="Attritect.Permissions" Version="$(EngineVersion)" />
-    <PackageVersion Include="Attritect.Pro.Ui.Blazor" Version="$(EngineVersion)" />
-    <PackageVersion Include="Attritect.Pro.All" Version="$(EngineVersion)" />
-    <PackageVersion Include="Attritect.Pro.Audit" Version="$(EngineVersion)" />
-    <PackageVersion Include="Attritect.Pro.Audit.AspNetCore" Version="$(EngineVersion)" />
-    <PackageVersion Include="Attritect.Pro.ImportExport.AspNetCore" Version="$(EngineVersion)" />
+  <ItemGroup Label="Attritect">
+    <PackageVersion Include="Attritect.Abstractions" Version="$(AttritectVersion)" />
+    <PackageVersion Include="Attritect.Core" Version="$(AttritectVersion)" />
+    <PackageVersion Include="Attritect.EntityFrameworkCore" Version="$(AttritectVersion)" />
+    <PackageVersion Include="Attritect.Contracts" Version="$(AttritectVersion)" />
+    <PackageVersion Include="Attritect.AspNetCore" Version="$(AttritectVersion)" />
+    <PackageVersion Include="Attritect.Permissions" Version="$(AttritectVersion)" />
+    <PackageVersion Include="Attritect.Pro.Ui.Blazor" Version="$(AttritectProVersion)" />
+    <PackageVersion Include="Attritect.Pro.All" Version="$(AttritectProVersion)" />
+    <PackageVersion Include="Attritect.Pro.Audit" Version="$(AttritectProVersion)" />
+    <PackageVersion Include="Attritect.Pro.Audit.AspNetCore" Version="$(AttritectProVersion)" />
+    <PackageVersion Include="Attritect.Pro.ImportExport.AspNetCore" Version="$(AttritectProVersion)" />
   </ItemGroup>
 
   <ItemGroup Label="Runtime">

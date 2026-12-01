@@ -1,12 +1,13 @@
 <#
 .SYNOPSIS
-    Build and test every example solution against the engine packages in the local feed.
+    Build and test every example solution.
 
 .DESCRIPTION
-    Engine packages are restored from ../Attritect/artifacts/packages (see nuget.config).
-    Pro packages are restored from ../Attritect.Pro/artifacts/packages.
-    Use -WithEngine to rebuild and repack the engine first (requires the sibling engine repo),
-    and -WithPro to rebuild and repack the pro packages (requires the sibling pro repo).
+    The free Attritect packages come from nuget.org (version in Directory.Packages.props); nothing else is needed.
+    Pro packages (not published yet) come from ../Attritect.Pro/artifacts/packages; without them the examples that
+    use Pro are skipped.
+    -WithEngine builds the sibling engine repo and uses that local build (0.1.0-dev) instead of nuget.org, to try
+    unreleased engine changes. -WithPro rebuilds and repacks the Pro packages (needs the sibling Pro repo).
 
 .EXAMPLE
     ./build.ps1
@@ -52,9 +53,13 @@ if (-not $hasPro) {
     Write-Warning "No Pro packages at ${proFeed}, so examples that use Attritect Pro are skipped."
 }
 
-$feed = Join-Path $root '../Attritect/artifacts/packages'
-if (-not (Test-Path $feed)) {
-    throw "Local engine feed not found at $feed. Run ../Attritect/build.ps1 first, or use -WithEngine."
+# Default: the published engine from nuget.org. -WithEngine: the local engine build, through its own config file.
+$restoreArgs = @()
+$buildArgs = @()
+if ($WithEngine) {
+    $restoreArgs = @('--configfile', (Join-Path $root 'nuget.local-engine.config'), '-p:AttritectVersion=0.1.0-dev')
+    $buildArgs = @('-p:AttritectVersion=0.1.0-dev')
+    Write-Host "==> Using the local engine build (0.1.0-dev) instead of nuget.org" -ForegroundColor Cyan
 }
 
 $solutions = Get-ChildItem $root -Recurse -Filter *.slnx |
@@ -69,10 +74,10 @@ foreach ($sln in $solutions) {
         Write-Host "==> $name : skipped (needs Attritect Pro)" -ForegroundColor Yellow
         continue
     }
-    # --force-evaluate: always re-resolve, so a freshly packed engine build is picked up.
-    Invoke-Step "$name : restore" { dotnet restore $sln.FullName --force-evaluate }
-    Invoke-Step "$name : build"   { dotnet build $sln.FullName -c $Configuration --no-restore }
-    Invoke-Step "$name : test"    { dotnet test --solution $sln.FullName -c $Configuration --no-build }
+    # --force-evaluate: always re-resolve, so a freshly packed local build is picked up.
+    Invoke-Step "$name : restore" { dotnet restore $sln.FullName --force-evaluate @restoreArgs }
+    Invoke-Step "$name : build"   { dotnet build $sln.FullName -c $Configuration --no-restore @buildArgs }
+    Invoke-Step "$name : test"    { dotnet test --solution $sln.FullName -c $Configuration --no-build @buildArgs }
 }
 
 Write-Host "==> Examples built and tested." -ForegroundColor Green

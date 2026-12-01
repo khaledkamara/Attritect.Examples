@@ -1,8 +1,8 @@
 name: CI
 
-# The examples consume the engine and pro packages from their local feeds, so CI checks out all three
-# repositories side by side. Set the repository variables ENGINE_REPOSITORY and PRO_REPOSITORY (owner/name) and,
-# because the pro repository is private, a secret PRO_REPOSITORY_TOKEN with read access to it.
+# The free engine packages come from nuget.org. Pro isn't published yet, so CI checks out the engine (Pro builds
+# against it) and the private Pro repository side by side. Set the repository variables ENGINE_REPOSITORY and
+# PRO_REPOSITORY (owner/name) and a secret PRO_REPOSITORY_TOKEN with read access to the Pro repository.
 
 on:
   push:
@@ -28,6 +28,11 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: Attritect.Examples/global.json
-      - name: Engine and pro packages, then every example
+      - name: Engine and Pro packages (Pro needs the local engine)
         shell: pwsh
-        run: ./Attritect.Examples/build.ps1 -WithEngine -WithPro
+        run: |
+          ./Attritect/build.ps1
+          ./Attritect.Pro/build.ps1
+      - name: Every example, with the engine from nuget.org
+        shell: pwsh
+        run: ./Attritect.Examples/build.ps1

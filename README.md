@@ -95,16 +95,19 @@ Ask your assistant to "add a CRUD page for …" and it follows them.
 
 Requires the .NET 10 SDK (pinned in `global.json`).
 
-Until Attritect is on NuGet, the packages come from local folders: `nuget.config` reads
-`../Attritect/artifacts/packages` (and `../Attritect.Pro/artifacts/packages` for Pro). Clone the
-[Attritect](https://github.com/khaledkamara/Attritect) repo next to this one, then:
+The free Attritect packages come from **nuget.org** (the version is set once in `Directory.Packages.props`), so
+nothing else is needed:
 
 ```powershell
-./build.ps1 -WithEngine   # pack the engine, then build and test the examples
-./build.ps1               # examples only, with the packages already packed
+./build.ps1               # restore from nuget.org, build and test every example
 ```
 
-With Pro access, `./build.ps1 -WithEngine -WithPro` packs both and builds every example.
+Attritect Pro isn't published yet: the Clean Architecture example reads it from `../Attritect.Pro/artifacts/packages`
+and is skipped without it. With Pro access, `./build.ps1 -WithPro` packs Pro first.
+
+Engine developers can try unreleased engine changes with `./build.ps1 -WithEngine`: it builds the sibling
+[Attritect](https://github.com/khaledkamara/Attritect) repo and uses that local build (`nuget.local-engine.config`)
+instead of nuget.org.
 
 ## License
 
