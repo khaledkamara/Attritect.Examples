@@ -3,7 +3,7 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <!-- The free engine packages, from nuget.org. build.ps1 -WithEngine swaps in a local engine build (0.1.0-dev). -->
-    <AttritectVersion Condition="'$(AttritectVersion)' == ''">0.1.0-preview.1</AttritectVersion>
+    <AttritectVersion Condition="'$(AttritectVersion)' == ''">0.2.0</AttritectVersion>
     <!-- Attritect Pro isn't published yet: local packages from ../Attritect.Pro (build.ps1 -WithPro). -->
     <AttritectProVersion Condition="'$(AttritectProVersion)' == ''">0.1.0-dev</AttritectProVersion>
   </PropertyGroup>
