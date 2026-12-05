@@ -6,7 +6,7 @@
     The free Attritect packages come from nuget.org (version in Directory.Packages.props); nothing else is needed.
     Pro packages (not published yet) come from ../Attritect.Pro/artifacts/packages; without them the examples that
     use Pro are skipped.
-    -WithEngine builds the sibling engine repo and uses that local build (0.1.0-dev) instead of nuget.org, to try
+    -WithEngine builds the sibling engine repo and uses that local build (0.3.0-dev) instead of nuget.org, to try
     unreleased engine changes. -WithPro rebuilds and repacks the Pro packages (needs the sibling Pro repo).
 
 .EXAMPLE
@@ -57,9 +57,9 @@ if (-not $hasPro) {
 $restoreArgs = @()
 $buildArgs = @()
 if ($WithEngine) {
-    $restoreArgs = @('--configfile', (Join-Path $root 'nuget.local-engine.config'), '-p:AttritectVersion=0.1.0-dev')
-    $buildArgs = @('-p:AttritectVersion=0.1.0-dev')
-    Write-Host "==> Using the local engine build (0.1.0-dev) instead of nuget.org" -ForegroundColor Cyan
+    $restoreArgs = @('--configfile', (Join-Path $root 'nuget.local-engine.config'), '-p:AttritectVersion=0.3.0-dev')
+    $buildArgs = @('-p:AttritectVersion=0.3.0-dev')
+    Write-Host "==> Using the local engine build (0.3.0-dev) instead of nuget.org" -ForegroundColor Cyan
 }
 
 $solutions = Get-ChildItem $root -Recurse -Filter *.slnx |
